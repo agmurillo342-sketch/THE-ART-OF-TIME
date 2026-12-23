@@ -722,3 +722,37 @@ body{transition:background-color .85s ease,color .6s ease}
   .hero-watch,.hero-image,.hero-product-glow,.hero-product-option{transition:none}
   .journey-step.is-active{animation:none}
 }
+
+/* Mobile navigation alignment and theme propagation */
+.nav .nav-contact{
+  color:var(--theme-accent);
+  border-color:color-mix(in srgb,var(--theme-accent) 30%,transparent);
+}
+.filter.active{
+  border-color:color-mix(in srgb,var(--theme-accent) 38%,transparent);
+  background:color-mix(in srgb,var(--theme-accent) 12%,rgba(8,18,12,.7));
+}
+.product-price,.journey-progress-label b,.journey-kicker{color:var(--theme-accent)}
+.details-link:hover,.private-cta:hover{
+  border-color:color-mix(in srgb,var(--theme-accent) 55%,transparent);
+}
+@media(max-width:650px){
+  .site-header,.site-header.scrolled{
+    position:fixed;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:1fr;align-items:center;flex-wrap:nowrap;
+  }
+  .site-header .menu-toggle{
+    display:flex;grid-column:1;grid-row:1;justify-self:end;align-self:center;
+    width:38px;height:38px;margin-right:8px;align-items:center;justify-content:center;
+  }
+  .site-header .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;grid-column:1 / -1;grid-row:auto;
+    flex-direction:column;align-items:stretch;gap:4px;padding:14px 6% 18px;
+    border:1px solid rgba(228,207,164,.17);border-top:0;border-radius:0 0 8px 8px;
+    background:rgba(7,17,12,.96);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  }
+  .site-header .nav.open{display:flex}
+  .site-header .nav a{width:100%;padding:13px 14px}
+  .site-header .commerce-actions{grid-column:2;grid-row:1}
+  .statement{padding-top:78px;padding-bottom:82px}
+}
