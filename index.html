@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./immersive.css" />
+  <link rel="stylesheet" href="./video-showcase.css" />
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -119,6 +120,34 @@
             <a href="#collection">Descubrir la colección <b>↓</b></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="video-showcase" id="watch-films" aria-labelledby="watch-films-title">
+      <div class="video-showcase-heading">
+        <p class="eyebrow">THE ART OF TIME — MOVING PORTRAITS</p>
+        <h2 id="watch-films-title">El tiempo,<br><em>en movimiento.</em></h2>
+        <p>Dos miradas cinematográficas al diseño, los acabados y la presencia de cada pieza.</p>
+      </div>
+      <div class="watch-film-grid">
+        <figure class="watch-film">
+          <div class="watch-film-frame">
+            <video autoplay muted loop playsinline preload="metadata" aria-label="Presentación cinematográfica del primer reloj">
+              <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-01.mp4" type="video/mp4">
+            </video>
+            <span class="watch-film-index">FILM 01 — THE DETAILS</span>
+          </div>
+          <figcaption><span>01 / CRAFT</span><strong>La precisión de los detalles.</strong></figcaption>
+        </figure>
+        <figure class="watch-film">
+          <div class="watch-film-frame">
+            <video autoplay muted loop playsinline preload="metadata" aria-label="Presentación cinematográfica del segundo reloj">
+              <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-02.mp4" type="video/mp4">
+            </video>
+            <span class="watch-film-index">FILM 02 — THE PRESENCE</span>
+          </div>
+          <figcaption><span>02 / CHARACTER</span><strong>Una presencia que permanece.</strong></figcaption>
+        </figure>
       </div>
     </section>
 
