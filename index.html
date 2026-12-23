@@ -13,6 +13,8 @@
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
+  <div class="ambient-cursor" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <div class="intro" aria-hidden="true"><span>THE ART OF TIME</span><i></i></div>
   <header class="site-header">
     <a class="wordmark" href="#home" aria-label="The Art of Time, inicio"><span>THE ART</span><small>OF TIME</small></a>
@@ -28,6 +30,13 @@
     <section class="hero" id="home">
       <div class="hero-image" role="img" aria-label="Reloj de lujo fotografiado en una atmósfera oscura"></div>
       <div class="hero-vignette"></div>
+      <div class="hero-light" aria-hidden="true"></div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-product-glow"></div>
+        <img class="hero-watch" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1100&q=90" alt="" fetchpriority="high">
+        <span class="stage-label">AUTOMATIC / 01</span>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow reveal">RELOJERÍA DE CARÁCTER <span>— 01 / 04</span></p>
         <h1 class="reveal">THE ART<br><em>OF TIME.</em></h1>
@@ -36,7 +45,11 @@
       </div>
       <div class="hero-aside"><span>PRECISIÓN. PRESENCIA. PERMANENCIA.</span><span>25° 41' N — 100° 19' W</span></div>
       <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 04</span></div>
+      <div class="hero-scroll-cue" aria-hidden="true"><span></span></div>
     </section>
+    <div class="brand-marquee" aria-label="The art of time — precision, presence, permanence">
+      <div class="marquee-track"><span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i><span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i></div>
+    </div>
 
     <section class="manifesto section-pad">
       <p class="eyebrow reveal">UNA CUESTIÓN DE TIEMPO</p>
@@ -83,6 +96,7 @@
     </section>
 
     <section class="craft" id="craft">
+      <div class="craft-light" aria-hidden="true"></div>
       <div class="craft-image"></div><div class="craft-overlay"></div>
       <div class="craft-content section-pad">
         <p class="eyebrow reveal">02 — THE ART OF CRAFTSMANSHIP</p>
@@ -100,6 +114,7 @@
     </section>
 
     <section class="private section-pad" id="contact">
+      <div class="private-halo" aria-hidden="true"></div>
       <p class="eyebrow reveal">04 — PRIVATE SELECTION</p>
       <h2 class="reveal">Una pieza<br><em>para tu historia.</em></h2>
       <p class="private-copy reveal">Permítenos ayudarte a encontrar el reloj que hable tu mismo lenguaje.</p>
