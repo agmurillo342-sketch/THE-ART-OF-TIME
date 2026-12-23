@@ -5,15 +5,13 @@ A cinematic luxury-watch storefront concept built with semantic HTML, CSS and va
 ## Experience
 
 - Full-viewport cinematic hero with a floating watch composition and layered ambient light.
-- Pointer-reactive hero depth and global cursor light on fine-pointer devices.
-- Scroll progress indicator and compact glass navigation.
-- Editorial manifesto, collection, craftsmanship and private-selection sections.
-- Responsive four-piece reference collection with category filters and product detail dialog.
-- 3D perspective tilt, radial specular highlight and animated light sweep on product imagery.
-- Scroll-triggered reveals, image scale transitions and a moving brand marquee.
-- Mobile-specific layout and menu.
-- Reduced-motion support and basic SEO metadata.
-
+- Glass navigation, translucent editorial surfaces, specular highlights and pointer-reactive ambient lighting.
+- Four-stage, scroll-driven watch-selection and preparation story with a gold progress line, staged reveal and a visual bridge into the collection.
+- Responsive reference catalog with category filters, product detail dialog, favorites and a persistent shopping bag.
+- Cart quantities, remove actions, saved favorites and cart/favorites state persisted in browser local storage.
+- Quote-request summary that customers can copy and send through the store's configured contact channel.
+- Pointer depth, image tilt, animated light sweeps, reveal transitions and a moving brand marquee.
+- Mobile-first responsive refinements, lazy-loaded product photography, asynchronous image decoding and reduced-motion support.
 ## Run locally
 
 No build step or package manager is required. Open `index.html` in a browser or serve this folder with any static HTTP server.
