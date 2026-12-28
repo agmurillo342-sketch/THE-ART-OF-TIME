@@ -334,6 +334,58 @@
   updateCounters();
 
   // Scroll-driven four-step story; vertical on phones, pinned and horizontal on wider screens.
+  // Product-led art direction: selecting a watch changes the ambient palette.
+  const heroWatch = document.querySelector('.hero-watch');
+  const heroBackdrop = document.querySelector('.hero-image');
+  const heroStageLabel = document.querySelector('.stage-label');
+  const heroCounter = document.querySelector('.hero-copy .eyebrow span');
+  const productTones = [
+    {accent:'#d6b878', glow:'rgba(205,171,105,.28)', deep:'#0a1710', label:'CHAMPAGNE / 01'},
+    {accent:'#91b9ad', glow:'rgba(95,169,153,.25)', deep:'#081a19', label:'JADE / 02'},
+    {accent:'#c28b61', glow:'rgba(184,119,72,.27)', deep:'#1b100b', label:'BRONZE / 03'},
+    {accent:'#a5b9d2', glow:'rgba(105,146,190,.25)', deep:'#0a111e', label:'MIDNIGHT / 04'}
+  ];
+  const productImages = [...document.querySelectorAll('.product-card .product-visual img')].map(img => img.currentSrc || img.src);
+  let paletteTimer = 0;
+
+  function selectHeroProduct(rawId) {
+    const id = Number(rawId);
+    if (!Number.isInteger(id) || id < 0 || id >= productTones.length) return;
+    const tone = productTones[id];
+    const image = productImages[id];
+    document.documentElement.style.setProperty('--theme-accent', tone.accent);
+    document.documentElement.style.setProperty('--theme-glow', tone.glow);
+    document.documentElement.style.setProperty('--theme-deep', tone.deep);
+    document.body.dataset.productTheme = String(id);
+    document.querySelectorAll('[data-hero-product]').forEach(button => {
+      const active = Number(button.dataset.heroProduct) === id;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    if (heroCounter) heroCounter.textContent = `— ${String(id + 1).padStart(2,'0')} / 04`;
+    if (heroStageLabel) heroStageLabel.textContent = tone.label;
+    if (image && heroWatch && heroWatch.src !== image) {
+      heroWatch.classList.add('is-switching');
+      window.clearTimeout(paletteTimer);
+      paletteTimer = window.setTimeout(() => {
+        heroWatch.src = image;
+        if (heroBackdrop) heroBackdrop.style.backgroundImage = `url("${image}")`;
+        requestAnimationFrame(() => heroWatch.classList.remove('is-switching'));
+      }, 180);
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const heroOption = event.target.closest('[data-hero-product]');
+    if (heroOption) {
+      selectHeroProduct(heroOption.dataset.heroProduct);
+      return;
+    }
+    const productTrigger = event.target.closest('.product-card [data-product]');
+    if (productTrigger) selectHeroProduct(productTrigger.dataset.product);
+  });
+  selectHeroProduct(0);
+
   const journey = document.querySelector('.watch-journey');
   const journeyFill = document.querySelector('.journey-track-fill');
   const journeySteps = [...document.querySelectorAll('[data-journey-step]')];
@@ -354,13 +406,9 @@
     const mobile = window.matchMedia('(max-width: 650px)').matches;
     let progress = 0;
 
-    if (mobile) {
-      progress = clamp((window.innerHeight - rect.top) / (rect.height + window.innerHeight), 0, 1);
-    } else {
-      const visiblePinHeight = journeyPin?.getBoundingClientRect().height || window.innerHeight;
-      const distance = Math.max(1, rect.height - visiblePinHeight);
-      progress = clamp((-rect.top) / distance, 0, 1);
-    }
+    const visiblePinHeight = journeyPin?.getBoundingClientRect().height || window.innerHeight;
+    const distance = Math.max(1, rect.height - visiblePinHeight);
+    progress = clamp((-rect.top) / distance, 0, 1);
 
     journey.style.setProperty('--journey-progress', progress.toFixed(4));
     if (journeyFill) journeyFill.style.transform = mobile
@@ -368,7 +416,10 @@
       : `scaleX(${progress})`;
 
     const activeIndex = Math.min(journeySteps.length - 1, Math.floor(progress * journeySteps.length));
-    journeySteps.forEach((step, index) => step.classList.toggle('is-active', index <= activeIndex));
+    journeySteps.forEach((step, index) => {
+      step.classList.toggle('is-active', index === activeIndex);
+      step.classList.toggle('is-complete', index < activeIndex);
+    });
     if (journeyCount && journeySteps.length) {
       journeyCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(journeySteps.length).padStart(2, '0')}`;
     }
