@@ -736,3 +736,53 @@ body{
 @media(prefers-reduced-motion:reduce){
   .watch-picker-card,:root[data-watch-theme] body{transition:none}
 }
+
+
+/* Final polish — consistent art direction across every selected theme */
+:root[data-watch-theme="champagne"]{--bg:#0a0c0a;--gold:#c9aa70;--theme-wash:rgba(201,170,112,.12)}
+:root[data-watch-theme="jade"]{--bg:#08110e;--gold:#79b39c;--theme-wash:rgba(121,179,156,.13)}
+:root[data-watch-theme="bronze"]{--bg:#100b09;--gold:#c8875f;--theme-wash:rgba(200,135,95,.13)}
+:root[data-watch-theme="midnight"]{--bg:#080c14;--gold:#9aaed1;--theme-wash:rgba(154,174,209,.13)}
+:root[data-watch-theme] body{background:var(--bg)}
+:root[data-watch-theme] .brand-marquee{
+  background:color-mix(in srgb,var(--gold) 88%,#17130d);
+  transition:background .75s ease,color .75s ease;
+}
+:root[data-watch-theme] .hero h1 em{
+  background:linear-gradient(115deg,#f1e7d4 5%,var(--hero-accent) 58%,color-mix(in srgb,var(--hero-accent) 55%,#17130d) 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+:root[data-watch-theme] .manifesto h2 em,
+:root[data-watch-theme] .craft h2 em,
+:root[data-watch-theme] .statement h2 em,
+:root[data-watch-theme] .private h2 em,
+:root[data-watch-theme] .catalog-transition-copy h2 em{
+  background:linear-gradient(110deg,#f1e2c4,var(--gold) 58%,color-mix(in srgb,var(--gold) 58%,#17130d));
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+:root[data-watch-theme] .scroll-progress{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 50%,#17130d),var(--gold));
+  box-shadow:0 0 12px color-mix(in srgb,var(--gold) 55%,transparent);
+}
+:root[data-watch-theme] .hero-image{transition:opacity .35s ease,filter .8s ease,transform 2.2s var(--ease)}
+:root[data-watch-theme] .hero-image.is-changing{opacity:.35}
+:root[data-watch-theme] .hero-copy .circle-link{color:var(--ink)}
+:root[data-watch-theme] .hero-copy .circle-link b{color:var(--hero-accent)}
+:root[data-watch-theme] .private{background-image:radial-gradient(ellipse at 50% 100%,var(--theme-wash),transparent 55%)}
+:root[data-watch-theme] .craft-light{background:radial-gradient(circle,var(--theme-wash),transparent 65%)}
+.watch-picker-card:focus-visible{outline:2px solid var(--hero-accent);outline-offset:3px}
+.watch-picker-card img{aspect-ratio:1/1.08}
+.watch-picker-track{scroll-snap-type:x mandatory;scroll-padding-inline:2px}
+.watch-picker-card{scroll-snap-align:start}
+@media(max-width:650px){
+  .hero-watch-picker{bottom:65px}
+  .watch-picker-track{gap:7px}
+  .watch-picker-card{flex-basis:112px}
+  .hero-copy{padding-bottom:235px}
+  .hero-bottom{z-index:4}
+  .hero-scroll-cue{display:none}
+  .watch-film-grid{gap:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-image{transition:none!important}
+}
