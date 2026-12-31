@@ -83,6 +83,45 @@
     });
   }
 
+  // Cursor-reactive depth field across the page.
+  if (finePointer && !reduced) {
+    let frame = 0, px = 50, py = 30;
+    window.addEventListener('pointermove', event => {
+      px = event.clientX / Math.max(1, innerWidth) * 100;
+      py = event.clientY / Math.max(1, innerHeight) * 100;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        root.style.setProperty('--cursor-x', px.toFixed(2) + '%');
+        root.style.setProperty('--cursor-y', py.toFixed(2) + '%');
+        root.style.setProperty('--cursor-parallax-x', ((px - 50) / 50).toFixed(3));
+        root.style.setProperty('--cursor-parallax-y', ((py - 50) / 50).toFixed(3));
+        frame = 0;
+      });
+    }, { passive: true });
+
+    document.querySelectorAll('.product-card,.watch-film,.journey-step,.manifesto-note,.statement-side').forEach(panel => {
+      let moveFrame = 0;
+      panel.addEventListener('pointermove', event => {
+        const rect = panel.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        if (moveFrame) cancelAnimationFrame(moveFrame);
+        moveFrame = requestAnimationFrame(() => {
+          panel.style.setProperty('--depth-x', ((x - .5) * 5).toFixed(2) + 'deg');
+          panel.style.setProperty('--depth-y', ((.5 - y) * 4).toFixed(2) + 'deg');
+          panel.style.setProperty('--depth-light-x', (x * 100).toFixed(1) + '%');
+          panel.style.setProperty('--depth-light-y', (y * 100).toFixed(1) + '%');
+          panel.classList.add('depth-active');
+        });
+      }, { passive: true });
+      panel.addEventListener('pointerleave', () => {
+        panel.classList.remove('depth-active');
+        panel.style.setProperty('--depth-x', '0deg');
+        panel.style.setProperty('--depth-y', '0deg');
+      });
+    });
+  }
+
   // Give keyboard focus the same clarity as pointer hover.
   document.querySelectorAll('a,button').forEach(control => {
     control.addEventListener('focus', () => control.classList.add('is-keyboard-focused'));
