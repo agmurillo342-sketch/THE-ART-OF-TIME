@@ -122,11 +122,12 @@
       },reduceMotion?0:220);
     }
     if(heroWatch){
-      heroWatch.style.opacity='0';
+      heroWatch.classList.add('is-swapping');
       window.setTimeout(()=>{
         if(token!==themeSwapToken)return;
         heroWatch.src=item.image;
-        heroWatch.style.opacity='1';
+        heroWatch.onload=()=>heroWatch.classList.remove('is-swapping');
+        if(heroWatch.complete)heroWatch.classList.remove('is-swapping');
       },reduceMotion?0:220);
     }
     if(themeLabel)themeLabel.textContent=themeNames[item.theme]||'THE ART OF TIME';
