@@ -79,6 +79,24 @@
   const dialog=document.querySelector('.product-dialog'),title=document.querySelector('#dialog-title'),image=document.querySelector('#dialog-image'),contact=document.querySelector('#dialog-contact');
   const hero=document.querySelector('.hero'),heroImage=document.querySelector('.hero-image'),heroWatch=document.querySelector('.hero-watch'),themeLabel=document.querySelector('[data-hero-theme-label]');
   const dialogFilm=document.querySelector('#dialog-film');
+  const dialogFilmToggle=document.querySelector('#dialog-film-toggle');
+  function syncDialogFilmToggle(){
+    if(!dialogFilmToggle||!dialogFilm)return;
+    const playing=!dialogFilm.paused&&!dialogFilm.ended;
+    dialogFilmToggle.textContent=playing?'PAUSAR PELÍCULA':'REPRODUCIR PELÍCULA';
+    dialogFilmToggle.setAttribute('aria-label',playing?'Pausar película':'Reproducir película');
+  }
+  dialogFilmToggle?.addEventListener('click',()=>{
+    if(!dialogFilm)return;
+    if(dialogFilm.paused){
+      dialogFilm.play().then(syncDialogFilmToggle).catch(syncDialogFilmToggle);
+    }else{
+      dialogFilm.pause();
+      syncDialogFilmToggle();
+    }
+  });
+  dialogFilm?.addEventListener('play',syncDialogFilmToggle);
+  dialogFilm?.addEventListener('pause',syncDialogFilmToggle);
   const themeNames={champagne:'CHAMPAGNE / SIGNATURE',jade:'JADE / MODERN',bronze:'BRONZE / HERITAGE',midnight:'MIDNIGHT / AVANT-GARDE'};
   const themeChrome={champagne:'#0a0c0a',jade:'#08110e',bronze:'#100b09',midnight:'#080c14'};
   const themeColorMeta=document.querySelector('meta[name="theme-color"]');
@@ -140,13 +158,14 @@
     if(contact)contact.href='#collection';
     dialog.showModal();
     cinematicVideos.forEach(video=>video.pause());
-    if(dialogFilm){dialogFilm.currentTime=0;if(!reduceMotion&&!saveData)dialogFilm.play().catch(()=>{});}
+    if(dialogFilm){dialogFilm.currentTime=0;syncDialogFilmToggle();if(!reduceMotion&&!saveData)dialogFilm.play().then(syncDialogFilmToggle).catch(syncDialogFilmToggle);}
   }));
-  function closeProductDialog(){dialogFilm?.pause();dialog?.close();}
+  function closeProductDialog(){dialogFilm?.pause();syncDialogFilmToggle();dialog?.close();}
   document.querySelector('.dialog-close')?.addEventListener('click',closeProductDialog);
   dialog?.addEventListener('click',event=>{if(event.target===dialog)closeProductDialog()});
   dialog?.addEventListener('close',()=>{
     dialogFilm?.pause();
+    syncDialogFilmToggle();
     cinematicVideos.forEach(video=>{if(video.dataset.inView==='true')video.play().catch(()=>{});});
   });
 
