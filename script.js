@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection?.saveData === true;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
@@ -139,7 +140,7 @@
     if(contact)contact.href='#collection';
     dialog.showModal();
     cinematicVideos.forEach(video=>video.pause());
-    if(dialogFilm){dialogFilm.currentTime=0;dialogFilm.play().catch(()=>{});}
+    if(dialogFilm){dialogFilm.currentTime=0;if(!reduceMotion&&!saveData)dialogFilm.play().catch(()=>{});}
   }));
   function closeProductDialog(){dialogFilm?.pause();dialog?.close();}
   document.querySelector('.dialog-close')?.addEventListener('click',closeProductDialog);
@@ -151,7 +152,6 @@
 
   // Keep showcase films lightweight: load/play only while visible and motion is allowed.
   const cinematicVideos=[...document.querySelectorAll('[data-cinematic-video]')];
-  const saveData=navigator.connection?.saveData===true;
   const filmToggles=[...document.querySelectorAll('[data-film-toggle]')];
   function syncFilmToggle(video){
     const button=video.closest('.watch-film-frame')?.querySelector('[data-film-toggle]');
