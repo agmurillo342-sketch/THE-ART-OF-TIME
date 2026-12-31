@@ -97,7 +97,8 @@
   });
   dialogFilm?.addEventListener('play',syncDialogFilmToggle);
   dialogFilm?.addEventListener('pause',syncDialogFilmToggle);
-  const themeNames={champagne:'CHAMPAGNE / SIGNATURE',jade:'JADE / MODERN',bronze:'BRONZE / HERITAGE',midnight:'MIDNIGHT / AVANT-GARDE'};
+  const themeNames={champagne:'SIGNATURE COLLECTION',jade:'CONTEMPORARY COLLECTION',bronze:'HERITAGE COLLECTION',midnight:'MODERN COLLECTION'};
+  const heroModelName=document.querySelector('[data-hero-model-name]');
   const themeChrome={champagne:'#0a0c0a',jade:'#08110e',bronze:'#100b09',midnight:'#080c14'};
   const themeColorMeta=document.querySelector('meta[name="theme-color"]');
   let themeSwapToken=0;
@@ -116,7 +117,7 @@
       heroImage.classList.add('is-changing');
       window.setTimeout(()=>{
         if(token!==themeSwapToken)return;
-        heroImage.style.backgroundImage='url("'+item.image+'")';
+        heroImage.style.backgroundImage='none';
         heroImage.classList.remove('is-changing');
       },reduceMotion?0:220);
     }
@@ -129,6 +130,7 @@
       },reduceMotion?0:220);
     }
     if(themeLabel)themeLabel.textContent=themeNames[item.theme]||'THE ART OF TIME';
+    if(heroModelName)heroModelName.textContent=item.name;
   }
   const homeWatchButtons=[...document.querySelectorAll('[data-home-watch]')];
   homeWatchButtons.forEach((button,index)=>{
