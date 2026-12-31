@@ -78,3 +78,17 @@
 .film-toggle:hover{background:rgba(7,12,9,.88);border-color:var(--gold);transform:translateY(-1px)}
 .film-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.film-toggle{transition:none}}
+
+
+.dialog-film{position:relative}
+.dialog-film-toggle{
+  position:absolute;right:12px;bottom:12px;z-index:2;
+  min-height:34px;padding:9px 13px;border:1px solid rgba(236,216,176,.52);
+  border-radius:100px;background:rgba(5,12,8,.76);color:#f2e4c8;
+  font:500 7px var(--sans);letter-spacing:.13em;cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.dialog-film-toggle:hover{background:rgba(5,12,8,.95);border-color:var(--gold);transform:translateY(-1px)}
+.dialog-film-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.dialog-film-toggle{transition:none}}
