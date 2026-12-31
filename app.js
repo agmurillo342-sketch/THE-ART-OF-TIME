@@ -175,21 +175,21 @@
   }
 
   function bindCatalogActions() {
-    $('[data-product-open]', grid).forEach(button => button.addEventListener('click',event => {
+    $$('[data-product-open]', grid).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation();
       openProduct(button.dataset.productOpen);
     }));
-    $('[data-favorite]', grid).forEach(button => button.addEventListener('click',event => {
+    $$('[data-favorite]', grid).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation();
       toggleFavorite(button.dataset.favorite);
     }));
-    $('[data-add-to-cart]', grid).forEach(button => button.addEventListener('click',event => {
+    $$('[data-add-to-cart]', grid).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation();
       addToCart(button.dataset.addToCart);
     }));
   }
 
-  $('.filter').forEach(button => {
+  $$('.filter').forEach(button => {
     button.addEventListener('click', () => {
       currentFilter = button.dataset.filter || 'all';
       $$('.filter').forEach(item => {
@@ -343,7 +343,7 @@
       delete dialog.dataset.closing;
     }, 220);
   }
-  $('[data-product-close]').forEach(button => button.addEventListener('click',() => closeDialogWithMotion(productDialog)));
+  $$('[data-product-close]').forEach(button => button.addEventListener('click',() => closeDialogWithMotion(productDialog)));
   productDialog?.addEventListener('click',event => {if(event.target === productDialog)closeDialogWithMotion(productDialog);});
   productDialog?.addEventListener('cancel',event => {event.preventDefault();closeDialogWithMotion(productDialog);});
   productDialog?.addEventListener('close',() => {
@@ -359,7 +359,7 @@
   const commerceTitle = $('#commerce-title');
   let commerceMode = 'cart';
 
-  $('[data-commerce-open]').forEach(button => button.addEventListener('click',event => {
+  $$('[data-commerce-open]').forEach(button => button.addEventListener('click',event => {
     event.stopPropagation();
     commerceMode = button.dataset.commerceOpen === 'favorites' ? 'favorites' : 'cart';
     renderCommerce();
@@ -369,7 +369,7 @@
       commerceDialog.showModal();
     }
   }));
-  $('[data-commerce-tab]').forEach(button => button.addEventListener('click',event => {
+  $$('[data-commerce-tab]').forEach(button => button.addEventListener('click',event => {
     event.stopPropagation();
     commerceMode = button.dataset.commerceTab === 'favorites' ? 'favorites' : 'cart';
     renderCommerce();
@@ -380,36 +380,36 @@
   });
 
   function bindGeneratedCommerceActions() {
-    $('[data-quantity-step]',commerceItems).forEach(button => button.addEventListener('click',event => {
+    $$('[data-quantity-step]',commerceItems).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation();
       const id = String(button.dataset.itemId);
       const next = (Number(cart[id]) || 0) + Number(button.dataset.quantityStep);
       if (next < 1) delete cart[id]; else cart[id] = clamp(next,1,99);
       persist(); updateCounters(); renderCommerce();
     }));
-    $('[data-remove-item]',commerceItems).forEach(button => button.addEventListener('click',event => {
+    $$('[data-remove-item]',commerceItems).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation();
       delete cart[String(button.dataset.removeItem)];
       persist(); updateCounters(); renderCommerce(); showToast('Pieza retirada de tu bolsa.');
     }));
-    $('[data-move-to-cart]',commerceItems).forEach(button => button.addEventListener('click',event => {
+    $$('[data-move-to-cart]',commerceItems).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation();
       const id = String(button.dataset.moveToCart);
       favorites.delete(id); cart[id] = Math.min(99,(Number(cart[id]) || 0)+1);
       persist(); updateCounters(); renderCommerce(); showToast('Pieza añadida a tu bolsa.');
     }));
-    $('[data-remove-favorite]',commerceItems).forEach(button => button.addEventListener('click',event => {
+    $$('[data-remove-favorite]',commerceItems).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation();
       favorites.delete(String(button.dataset.removeFavorite));
       persist(); updateCounters(); renderCommerce(); showToast('Pieza retirada de favoritos.');
     }));
-    $('[data-copy-request]',commerceFoot).forEach(button => button.addEventListener('click',event => {
+    $$('[data-copy-request]',commerceFoot).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation(); copyRequest();
     }));
-    $('[data-commerce-close]',commerceItems).forEach(button => button.addEventListener('click',event => {
+    $$('[data-commerce-close]',commerceItems).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation(); commerceDialog.close();
     }));
-    $('[data-commerce-close]',commerceFoot).forEach(button => button.addEventListener('click',event => {
+    $$('[data-commerce-close]',commerceFoot).forEach(button => button.addEventListener('click',event => {
       event.stopPropagation(); closeDialogWithMotion(commerceDialog);
     }));
   }
@@ -661,7 +661,7 @@
 
   // One-time editorial reveals; content remains visible when motion is reduced or JS is unavailable.
   const revealSelectors = ['.collection-heading', '.catalog-toolbar', '.catalog-status', '.product-card', '.journey-heading', '.journey-visual', '.journey-steps', '.films-heading', '.film-card', '.philosophy-content h2', '.philosophy-bottom', '.private h2', '.private-copy', '.private-actions'];
-  const revealTargets = revealSelectors.flatMap(selector => $(selector));
+  const revealTargets = revealSelectors.flatMap(selector => $$(selector));
   if ('IntersectionObserver' in window && !reduceMotion && revealTargets.length) {
     const revealed = new WeakSet();
     const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -679,7 +679,7 @@
   } else revealTargets.forEach(element => element.classList.add('is-revealed'));
 
   // Highlight the section currently occupying the reading frame.
-  const navLinks = $('.nav a[href^="#"]');
+  const navLinks = $$('.nav a[href^="#"]');
   const navTargets = navLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window && navTargets.length) {
     const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
