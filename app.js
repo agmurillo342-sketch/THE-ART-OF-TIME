@@ -549,7 +549,7 @@
     scrollFrame = 0;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? window.scrollY / max : 0;
-    if (progressBar) progressBar.style.width = (progress*100).toFixed(2) + '%';
+    if (progressBar) progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
     header?.classList.toggle('scrolled',window.scrollY > 40);
   }
   window.addEventListener('scroll',() => {if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);},{passive:true});
