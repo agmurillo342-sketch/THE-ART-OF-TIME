@@ -83,7 +83,7 @@
         caseShape + innerShape +
         '<circle cx="200" cy="310" r="112" fill="url(#' + id + 'dial)" stroke="#e4d9c6" stroke-opacity=".72" stroke-width="2"/>' +
         texture + bezel + markers + brand + subdials +
-        '<g fill="' + accent + '" font-family="Cormorant Garamond,serif" font-size="16" text-anchor="middle"><text x="200" y="247">XII</text><text x="269" y="316">III</text><text x="200" y="386">VI</text><text x="131" y="316">IX</text></g>' +
+        '<g fill="' + accent + '" font-family="Manrope,sans-serif" font-size="13" text-anchor="middle"><text x="200" y="247">XII</text><text x="269" y="316">III</text><text x="200" y="386">VI</text><text x="131" y="316">IX</text></g>' +
         gmtHand + hands +
         '<circle cx="200" cy="310" r="114" fill="url(#' + id + 'glass)" opacity=".28"/>' +
         crown +
