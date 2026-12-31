@@ -225,7 +225,7 @@
  .hero-sub{font-size:10px;line-height:1.75;max-width:245px}
  .hero-copy .circle-link{width:68px;height:68px;margin-top:15px;font-size:6px}
  .hero-stage{
-   top:34%;
+   top:42%;
    left:50%;
    right:auto;
    transform:translateX(-50%);
@@ -286,7 +286,7 @@
  .hero{min-height:820px}
  .hero-copy{top:12%}
  .hero h1{font-size:clamp(56px,15vw,68px)}
- .hero-stage{top:35%;height:37%;width:104vw}
+ .hero-stage{top:42%;height:30%;width:104vw}
  .hero-watch-picker{left:5%;right:5%;bottom:14px}
  .watch-picker-card{flex-basis:136px;min-width:136px}
 }
