@@ -1,39 +1,38 @@
 # THE ART OF TIME
 
-A cinematic luxury-watch storefront concept built with semantic HTML, CSS and vanilla JavaScript.
+Rediseño editorial de una experiencia de relojería, desarrollado desde cero con HTML, CSS y JavaScript vanilla.
 
-## Experience
+## Dirección de diseño
 
-- Full-viewport cinematic hero with a floating watch composition and layered ambient light.
-- Glass navigation, translucent editorial surfaces, specular highlights and pointer-reactive ambient lighting.
-- Four-stage, scroll-driven watch-selection and preparation story with a gold progress line, staged reveal and a visual bridge into the collection.
-- Responsive reference catalog with category filters, product detail dialog, favorites and a persistent shopping bag.
-- Cart quantities, remove actions, saved favorites and cart/favorites state persisted in browser local storage.
-- Quote-request summary that customers can copy and send through the store's configured contact channel.
-- Pointer depth, image tilt, animated light sweeps, reveal transitions and a moving brand marquee.
-- Mobile-first responsive refinements, lazy-loaded product photography, asynchronous image decoding and reduced-motion support.
-## Run locally
+- Identidad oscura y editorial con acentos de metal cálido, contraste tipográfico y composiciones amplias.
+- Hero inmersivo con ilustración vectorial transparente del reloj protagonista, luz ambiental y paleta que cambia al seleccionar distintas piezas.
+- Catálogo de 16 referencias con filtros por categoría, búsqueda, detalle de producto, favoritos y bolsa de cotización.
+- Recorrido narrativo de cuatro etapas fijado mediante un panel sticky durante todo el tramo de scroll de la sección.
+- Dos películas de producto con carga diferida, reproducción silenciada y control manual.
+- Navegación móvil, diálogos nativos, almacenamiento local y soporte para `prefers-reduced-motion`.
 
-No build step or package manager is required. Open `index.html` in a browser or serve this folder with any static HTTP server.
+## Ejecutar
 
-## Customize before launch
+No requiere framework, build ni instalación de dependencias. Abre `index.html` o sirve el directorio con cualquier servidor estático.
 
-1. Replace Unsplash reference images with licensed product and campaign photography.
-2. Replace concept product names and descriptions with verified product data.
-3. Configure a real concierge email address and contact destination.
-4. Add a backend or commerce platform before accepting orders, payments, stock reservations or customer information.
-5. Add verified brand, warranty, shipping, returns, privacy and legal information.
+## Catálogo y límites de la demo
 
-## Important
+Los 16 nombres son referencias de modelos conocidos utilizadas para presentar el concepto. Las imágenes que aparecen son ilustraciones SVG creadas para esta interfaz; no son fotografías oficiales, no acreditan autenticidad ni confirman que exista inventario. No se inventan precios ni especificaciones técnicas: se muestran como información por consultar y confirmar.
 
-This is a visual storefront prototype. Product images are illustrative external references; they do not establish the identity, authenticity, availability or price of any watch. No payment gateway, inventory, customer account, checkout or database is connected. The concierge email address in the demo is a placeholder and must be replaced before publication.
+La bolsa es una lista local para preparar una solicitud de información. No existe checkout, cobro, reserva de inventario, autenticación ni base de datos. Favoritos y bolsa se guardan únicamente en el navegador del visitante.
 
-## Tech
+## Antes de usarlo como tienda real
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Google Fonts (Italiana, DM Sans)
-- Unsplash-hosted reference photography
+1. Sustituir referencias ilustrativas por fotografías con licencia y asociadas a piezas verificadas.
+2. Confirmar referencias, condición, autenticidad, documentación, precio e inventario.
+3. Configurar un canal real de atención al cliente y políticas de compra, entrega, devolución, garantía y privacidad.
+4. Añadir backend y pasarela de pago si se desea aceptar órdenes o pagos.
+5. Validar la experiencia en los dispositivos y navegadores que se vayan a soportar.
 
-All motion respects `prefers-reduced-motion`.
+## Tecnología
+
+- HTML semántico
+- CSS moderno
+- JavaScript vanilla
+- SVG generado en cliente para ilustraciones conceptuales
+- Google Fonts (Italiana, DM Sans y Manrope)

@@ -1,304 +1,255 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0c0a" />
-  <link rel="canonical" href="https://the-art-of-time-delta.vercel.app/" />
-  <meta property="og:url" content="https://the-art-of-time-delta.vercel.app/" />
-  <meta name="description" content="THE ART OF TIME: una selección editorial de relojería, diseño y precisión. Descubre piezas con carácter y solicita asesoría privada." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="THE ART OF TIME — El arte de elegir el tiempo" />
-  <meta property="og:description" content="Una selección editorial de relojería, diseño y precisión." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=85" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>THE ART OF TIME — TIME IS YOUR LEGACY.</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0a">
+  <meta name="description" content="THE ART OF TIME. Una selección editorial de relojería, diseño y precisión. Descubre 16 referencias y solicita información privada.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://the-art-of-time-delta.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="THE ART OF TIME — Time is your legacy">
+  <meta property="og:description" content="Una selección editorial de relojería, diseño y precisión.">
+  <meta property="og:url" content="https://the-art-of-time-delta.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>THE ART OF TIME — Time is your legacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./immersive.css" />
-  <link rel="stylesheet" href="./video-showcase.css" />
-  <link rel="stylesheet" href="./responsive-polish.css" />
-  <link rel="stylesheet" href="./hero-redesign.css" />
-  <link rel="stylesheet" href="./interaction-upgrade.css" />
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="ambient-cursor" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="intro" aria-hidden="true"><span>THE ART OF TIME</span><i></i></div>
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="The Art of Time, inicio"><span>THE ART</span><small>OF TIME</small></a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
+  <header class="site-header" id="site-header">
+    <a class="wordmark" href="#home" aria-label="THE ART OF TIME, inicio">
+      <span>THE ART</span><small>OF TIME</small>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span>
+    </button>
     <nav class="nav" id="primary-navigation" aria-label="Navegación principal">
-      <a href="#collection">Colección</a><a href="#journey">Nuestro proceso</a><a href="#craft">Maestría</a><a href="#journal">Filosofía</a>
-      <a class="nav-contact" href="#contact">Atención privada <span>↗</span></a>
+      <a href="#collection">Colección</a>
+      <a href="#journey">La selección</a>
+      <a href="#films">En movimiento</a>
+      <a href="#philosophy">Filosofía</a>
+      <a class="nav-concierge" href="#contact">Atención privada <span>↗</span></a>
     </nav>
-
-    <div class="commerce-actions" aria-label="Accesos de compra">
+    <div class="commerce-actions" aria-label="Tu selección">
       <button class="commerce-trigger" type="button" data-commerce-open="favorites" aria-label="Abrir favoritos">
-        <span class="commerce-icon" aria-hidden="true">♡</span><span class="commerce-action-label">Favoritos</span><span class="commerce-count" data-favorite-count>0</span>
+        <span aria-hidden="true">♡</span><small>Favoritos</small><b data-favorite-count>0</b>
       </button>
-      <button class="commerce-trigger commerce-trigger-bag" type="button" data-commerce-open="cart" aria-label="Abrir carrito">
-        <span class="commerce-icon" aria-hidden="true">▱</span><span class="commerce-action-label">Bolsa</span><span class="commerce-count" data-cart-count>0</span>
+      <button class="commerce-trigger" type="button" data-commerce-open="cart" aria-label="Abrir bolsa de cotización">
+        <span aria-hidden="true">▱</span><small>Bolsa</small><b data-cart-count>0</b>
       </button>
     </div>
   </header>
 
   <main id="main-content">
     <section class="hero" id="home" data-theme="champagne">
-      <div class="hero-image" role="img" aria-label="Reloj de lujo fotografiado en una atmósfera oscura"></div>
-      <div class="hero-vignette"></div>
-      <div class="hero-light" aria-hidden="true"></div>
-      <div class="hero-stage" aria-hidden="true">
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-        <div class="hero-product-glow"></div>
-        <img class="hero-watch" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1100&q=90" alt="" fetchpriority="high" decoding="async">
-        <span class="stage-label" data-hero-theme-label>ROLEX / SUBMARINER</span><span class="hero-model-name" data-hero-model-name>Rolex Submariner Date 41</span>
-      </div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-light hero-light-one" aria-hidden="true"></div>
+      <div class="hero-light hero-light-two" aria-hidden="true"></div>
+      <div class="hero-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
+
       <div class="hero-copy">
-        <p class="eyebrow reveal">RELOJERÍA DE CARÁCTER</p>
-        <h1 class="reveal">THE ART<br><em>OF TIME.</em></h1>
-        <p class="hero-sub reveal">El verdadero lujo no necesita anunciarse.<br>Se reconoce en cada segundo.</p>
-        
+        <p class="eyebrow"><span class="eyebrow-line"></span> RELOJERÍA · DISEÑO · CARÁCTER</p>
+        <h1>THE ART<br><em>OF TIME.</em></h1>
+        <p class="hero-sub">Hay piezas que marcan las horas.<br>Otras expresan quién eres.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#collection">Explorar colección <span>↘</span></a>
+          <a class="quiet-link" href="#philosophy">Nuestra visión <span>↗</span></a>
+        </div>
       </div>
-      <div class="hero-aside"><span>PRECISIÓN. PRESENCIA. PERMANENCIA.</span><span>25° 41' N — 100° 19' W</span></div>
-      <div class="hero-bottom"><span>DESLIZA PARA DESCUBRIR</span><span class="scroll-line"></span></div>
-      <div class="hero-watch-picker" role="group" aria-label="Selecciona el reloj protagonista">
-        <span class="watch-picker-label">RELOJES DESTACADOS</span><div class="watch-picker-track">
-          <button class="watch-picker-card is-active" type="button" data-home-watch="0" aria-pressed="true"><span class="watch-picker-number">01</span><span><small>DIVER</small><strong>Rolex Submariner Date 41</strong></span></button>
-          <button class="watch-picker-card" type="button" data-home-watch="1" aria-pressed="false"><span class="watch-picker-number">02</span><span><small>CHRONOGRAPH</small><strong>Omega Speedmaster Moonwatch</strong></span></button>
-          <button class="watch-picker-card" type="button" data-home-watch="2" aria-pressed="false"><span class="watch-picker-number">03</span><span><small>ICONIC DESIGN</small><strong>Cartier Santos de Cartier</strong></span></button>
-          <button class="watch-picker-card" type="button" data-home-watch="3" aria-pressed="false"><span class="watch-picker-number">04</span><span><small>VINTAGE DIVER</small><strong>Tudor Black Bay 58</strong></span></button>
-          <button class="watch-picker-card" type="button" data-home-watch="4" aria-pressed="false"><span class="watch-picker-number">05</span><span><small>RACING</small><strong>TAG Heuer Carrera Chronograph</strong></span></button>
-          <button class="watch-picker-card" type="button" data-home-watch="5" aria-pressed="false"><span class="watch-picker-number">06</span><span><small>AVIATION</small><strong>Breitling Navitimer B01</strong></span></button>
-          <button class="watch-picker-card" type="button" data-home-watch="6" aria-pressed="false"><span class="watch-picker-number">07</span><span><small>PORTUGUESE</small><strong>IWC Portugieser Chronograph</strong></span></button>
-          <button class="watch-picker-card" type="button" data-home-watch="7" aria-pressed="false"><span class="watch-picker-number">08</span><span><small>SPRING DRIVE</small><strong>Grand Seiko White Birch</strong></span></button>
-        </div></div>
-      <div class="hero-scroll-cue" aria-hidden="true"><span></span></div>
+
+      <div class="hero-stage" aria-label="Reloj protagonista">
+        <div class="hero-aura" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+        <img class="hero-watch" data-hero-watch alt="Ilustración conceptual del reloj protagonista" fetchpriority="high" decoding="async">
+        <div class="hero-stage-caption">
+          <span data-hero-index>01 / 16</span>
+          <span class="caption-rule"></span>
+          <span data-hero-label>THE SIGNATURE EDIT</span>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <span>TIME IS YOUR LEGACY.</span>
+        <div class="hero-watch-selector" role="group" aria-label="Cambiar reloj protagonista">
+          <button type="button" class="hero-swatch is-active" data-home-watch="0" aria-label="Mostrar Rolex Submariner Date 41" aria-pressed="true"><i></i></button>
+          <button type="button" class="hero-swatch" data-home-watch="5" aria-label="Mostrar Breitling Navitimer B01" aria-pressed="false"><i></i></button>
+          <button type="button" class="hero-swatch" data-home-watch="9" aria-label="Mostrar Panerai Luminor Marina" aria-pressed="false"><i></i></button>
+          <button type="button" class="hero-swatch" data-home-watch="14" aria-label="Mostrar Hublot Big Bang Unico" aria-pressed="false"><i></i></button>
+          <span class="selector-note">CAMBIA LA PIEZA · CAMBIA LA ATMÓSFERA</span>
+        </div>
+        <a href="#collection" class="scroll-cue">DESLIZA PARA DESCUBRIR <span>↓</span></a>
+      </div>
+      <span class="hero-coordinate" aria-hidden="true">A STUDY IN TIME / VOL. 01</span>
     </section>
-    <div class="brand-marquee" aria-label="The art of time — precision, presence, permanence">
-      <div class="marquee-track"><span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i><span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i></div>
+
+    <div class="brand-marquee" aria-label="Precision, presence, permanence">
+      <div class="marquee-track">
+        <span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i>
+        <span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i>
+      </div>
     </div>
 
-    <section class="manifesto section-pad">
-      <p class="eyebrow reveal">UNA CUESTIÓN DE TIEMPO</p>
-      <div class="manifesto-grid">
-        <h2 class="reveal">No medimos<br>el tiempo.<br><em>Le damos forma.</em></h2>
-        <div class="manifesto-note reveal"><span class="gold-rule"></span><p>Hay objetos que cumplen una función. Y hay piezas que expresan quién eres sin decir una sola palabra. Nuestra selección celebra el diseño, el detalle y el placer de elegir algo que permanece.</p><a class="text-link" href="#craft">NUESTRA FILOSOFÍA <span>↗</span></a></div>
+    <section class="collection section-pad" id="collection">
+      <div class="section-kicker"><span>01 — THE COLLECTION</span><span>16 PIEZAS · UNA MIRADA EDITORIAL</span></div>
+      <div class="collection-heading">
+        <div>
+          <p class="eyebrow">SELECCIÓN CURADA</p>
+          <h2>El tiempo toma<br><em>muchas formas.</em></h2>
+        </div>
+        <p class="collection-intro">Una selección de referencias reconocibles por su lenguaje de diseño. Explora cada pieza, guarda tus favoritas y reúne las que deseas consultar.</p>
       </div>
-      
+
+      <div class="catalog-toolbar">
+        <div class="filter-group" role="group" aria-label="Filtrar relojes">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">TODOS <sup>16</sup></button>
+          <button class="filter" type="button" data-filter="diver" aria-pressed="false">DIVER</button>
+          <button class="filter" type="button" data-filter="chrono" aria-pressed="false">CHRONOGRAPH</button>
+          <button class="filter" type="button" data-filter="classic" aria-pressed="false">CLÁSICOS</button>
+          <button class="filter" type="button" data-filter="sport" aria-pressed="false">SPORT / GMT</button>
+        </div>
+        <label class="catalog-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="catalog-search" placeholder="Buscar una pieza" autocomplete="off" aria-label="Buscar un reloj">
+        </label>
+      </div>
+      <div class="catalog-status"><span data-result-count>16 PIEZAS</span><span>PRECIO Y DISPONIBILIDAD BAJO CONSULTA</span></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="catalog-note">Las ilustraciones son representaciones conceptuales creadas para esta experiencia. No son fotografías oficiales y no confirman autenticidad, inventario, estado ni disponibilidad de las referencias. Los detalles se verifican antes de cualquier operación.</div>
     </section>
 
-    <section class="watch-journey" id="journey" aria-labelledby="journey-title">
-      <div class="journey-pin">
-        <div class="journey-heading">
-          <div>
-            <p class="eyebrow">DEL PRIMER DETALLE A TU MUÑECA</p>
-            <h2 id="journey-title">El viaje de<br><em>una pieza excepcional.</em></h2>
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="journey-sticky">
+        <div class="journey-inner">
+          <div class="section-kicker"><span>02 — THE EXPERIENCE</span><span>DEL PRIMER DETALLE A TU MUÑECA</span></div>
+          <div class="journey-heading">
+            <div><p class="eyebrow">UNA ELECCIÓN CON INTENCIÓN</p><h2 id="journey-title">Cada pieza<br>tiene <em>su momento.</em></h2></div>
+            <p>Elegir un reloj es más que comparar modelos. Es descubrir qué representa, conocer sus detalles y tomar una decisión con información clara.</p>
           </div>
-          <p class="journey-intro">Cada reloj merece una elección informada y una preparación cuidada. Así acompañamos tu selección, paso a paso.</p>
-        </div>
-        <div class="journey-track-wrap">
-          <div class="journey-track" aria-hidden="true"><span class="journey-track-fill"></span></div>
-          <div class="journey-steps">
-            <article class="journey-step is-active" data-journey-step="0">
-              <div class="journey-step-top"><span>01</span><i></i></div>
-              <figure><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=720&q=82&fm=webp" alt="Reloj de pulsera seleccionado, vista de detalle" loading="lazy" decoding="async"></figure>
-              <p class="journey-kicker">CURADURÍA</p>
-              <h3>La elección</h3>
-              <p>Reunimos piezas por su diseño, carácter y proporciones. Tú encuentras la que conecta con tu estilo.</p>
-            </article>
-            <article class="journey-step" data-journey-step="1">
-              <div class="journey-step-top"><span>02</span><i></i></div>
-              <figure><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=720&q=82&fm=webp" alt="Detalle de la caja y esfera de un reloj" loading="lazy" decoding="async"></figure>
-              <p class="journey-kicker">REVISIÓN</p>
-              <h3>Los detalles</h3>
-              <p>Revisamos la información y el estado visible de la pieza para aclarar sus características antes de confirmar.</p>
-            </article>
-            <article class="journey-step" data-journey-step="2">
-              <div class="journey-step-top"><span>03</span><i></i></div>
-              <figure><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=720&q=82&fm=webp" alt="Reloj preparado para su presentación" loading="lazy" decoding="async"></figure>
-              <p class="journey-kicker">PREPARACIÓN</p>
-              <h3>La presentación</h3>
-              <p>Preparamos la pieza con cuidado y atención al empaque para que la experiencia comience antes de abrirla.</p>
-            </article>
-            <article class="journey-step" data-journey-step="3">
-              <div class="journey-step-top"><span>04</span><i></i></div>
-              <figure><img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=720&q=82&fm=webp" alt="Reloj listo para su entrega" loading="lazy" decoding="async"></figure>
-              <p class="journey-kicker">ENTREGA</p>
-              <h3>Tu momento</h3>
-              <p>Coordinamos contigo la entrega o recogida y compartimos la información necesaria para recibir tu reloj.</p>
-            </article>
+          <div class="journey-main">
+            <div class="journey-visual">
+              <div class="journey-visual-glow" aria-hidden="true"></div>
+              <img data-journey-watch alt="Ilustración conceptual de una pieza de relojería" loading="lazy" decoding="async">
+              <span class="journey-visual-index" data-journey-visual-index>01 — CURADURÍA</span>
+            </div>
+            <div class="journey-steps">
+              <div class="journey-track"><span data-journey-progress></span></div>
+              <article class="journey-step is-active" data-journey-step="0" aria-current="step">
+                <span class="step-number">01</span><p class="step-kicker">CURADURÍA</p><h3>La elección.</h3><p>Exploramos una selección de diseños y estilos para identificar la pieza que conecta contigo.</p>
+              </article>
+              <article class="journey-step" data-journey-step="1">
+                <span class="step-number">02</span><p class="step-kicker">INFORMACIÓN</p><h3>Los detalles.</h3><p>Revisamos la referencia, sus características documentadas, condición y disponibilidad antes de avanzar.</p>
+              </article>
+              <article class="journey-step" data-journey-step="2">
+                <span class="step-number">03</span><p class="step-kicker">CONFIRMACIÓN</p><h3>La decisión.</h3><p>Resolvemos las dudas y confirmamos precio, condiciones y opciones disponibles de entrega.</p>
+              </article>
+              <article class="journey-step" data-journey-step="3">
+                <span class="step-number">04</span><p class="step-kicker">ENTREGA</p><h3>Tu momento.</h3><p>Coordinamos los siguientes pasos para que recibas la pieza con la información acordada.</p>
+              </article>
+              <div class="journey-bottom"><span data-journey-count>01 / 04</span><span>EL DETALLE HACE LA DIFERENCIA</span></div>
+            </div>
           </div>
-        </div>
-        <div class="journey-footer">
-          <span class="journey-progress-label"><b data-journey-count>01 / 04</b> — CADA DETALLE CUENTA</span>
-          <div class="journey-to-catalog">
-            <span>THE COLLECTION</span>
-            <a href="#collection">Descubrir la colección <b>↓</b></a>
-          </div>
+          <div class="journey-complete" data-journey-complete aria-hidden="true"><span>THE ART OF TIME</span><a href="#films">Descubre la pieza en movimiento ↘</a></div>
         </div>
       </div>
     </section>
 
-    <section class="video-showcase" id="watch-films" aria-labelledby="watch-films-title">
-      <div class="video-showcase-heading">
-        <p class="eyebrow">THE ART OF TIME — RETRATOS EN MOVIMIENTO</p>
-        <h2 id="watch-films-title">El tiempo,<br><em>en movimiento.</em></h2>
-        <p>Una mirada cinematográfica al diseño, los acabados y la presencia de una pieza excepcional.</p>
+    <section class="films section-pad" id="films">
+      <div class="section-kicker"><span>03 — IN MOTION</span><span>FORMAS, LUZ Y MOVIMIENTO</span></div>
+      <div class="films-heading">
+        <h2>El diseño no<br>se queda <em>quieto.</em></h2>
+        <p>Una mirada cercana a los acabados, las proporciones y la presencia de la relojería.</p>
       </div>
-      <div class="watch-film-grid">
-        <figure class="watch-film">
-          <div class="watch-film-frame">
-            <video muted loop autoplay playsinline preload="auto" poster="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1100&q=82" data-cinematic-video aria-label="Presentación cinematográfica del primer reloj">
+      <div class="film-grid">
+        <figure class="film-card">
+          <div class="film-frame">
+            <video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=82" data-cinematic-video aria-label="Película de presentación de un reloj">
               <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-01.mp4" type="video/mp4">
             </video>
-            <span class="watch-film-index">THE ART OF TIME — FILM 01</span>
-            <button class="film-toggle" type="button" data-film-toggle aria-label="Pausar vídeo" hidden>PAUSAR</button>
+            <span class="film-index">FILM 01 / THE DETAILS</span>
+            <button class="film-toggle" type="button" data-film-toggle aria-label="Reproducir primera película"><span>▶</span> REPRODUCIR</button>
           </div>
-          <figcaption><span>01 / OFICIO</span><strong>La precisión de los detalles.</strong></figcaption>
+          <figcaption><span>01 / PRECISIÓN</span><strong>El lenguaje de los detalles.</strong></figcaption>
         </figure>
-        <figure class="watch-film">
-          <div class="watch-film-frame">
-            <video muted loop autoplay playsinline preload="auto" poster="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1100&q=82" data-cinematic-video aria-label="Segundo retrato cinematográfico de un reloj">
+        <figure class="film-card">
+          <div class="film-frame">
+            <video muted loop playsinline preload="none" poster="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1200&q=82" data-cinematic-video aria-label="Película cinematográfica de un reloj en movimiento">
               <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-02.mp4" type="video/mp4">
             </video>
-            <span class="watch-film-index">THE ART OF TIME — FILM 02</span>
-            <button class="film-toggle" type="button" data-film-toggle aria-label="Pausar vídeo" hidden>PAUSAR</button>
+            <span class="film-index">FILM 02 / THE PRESENCE</span>
+            <button class="film-toggle" type="button" data-film-toggle aria-label="Reproducir segunda película"><span>▶</span> REPRODUCIR</button>
           </div>
-          <figcaption><span>02 / PRESENCIA</span><strong>Una pieza en movimiento.</strong></figcaption>
+          <figcaption><span>02 / PRESENCIA</span><strong>Una pieza, otra perspectiva.</strong></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="catalog-transition" aria-label="Entrada al catálogo">
-      <div class="catalog-transition-image" role="img" aria-label="Reloj de lujo en una composición editorial"></div>
-      <div class="catalog-transition-overlay"></div>
-      <div class="catalog-transition-copy">
-        <p class="eyebrow">THE ART OF TIME — PIEZAS SELECCIONADAS</p>
-        <h2>El siguiente capítulo<br><em>empieza contigo.</em></h2>
-        <p>Explora una selección pensada para permanecer.</p>
-        <a href="#collection">Entrar a la colección <span>↘</span></a>
+    <section class="philosophy" id="philosophy">
+      <div class="philosophy-backdrop" aria-hidden="true"></div>
+      <div class="philosophy-content section-pad">
+        <p class="eyebrow">04 — THE ART OF TIME</p>
+        <h2>No se trata<br>de contar horas.<br><em>Se trata de lo<br>que haces con ellas.</em></h2>
+        <div class="philosophy-bottom"><p>Creemos en los objetos que tienen presencia sin exigir atención. En el diseño que resiste las tendencias y en las decisiones que se sienten propias.</p><span>TIME IS YOUR LEGACY.</span></div>
       </div>
-    </section>
-
-    <section class="collection section-pad" id="collection">
-      <div class="section-heading">
-        <div><p class="eyebrow reveal">SELECCIÓN CURADA / 2026</p><h2 class="reveal">La colección<span>.</span></h2></div>
-        <p class="heading-note reveal">Piezas elegidas por su presencia,<br>proporción y carácter.</p>
-      </div>
-      <div class="filters reveal" role="group" aria-label="Filtrar colección">
-        <button class="filter active" data-filter="all">TODAS LAS PIEZAS <sup>08</sup></button>
-        <button class="filter" data-filter="classic">CLÁSICOS</button>
-        <button class="filter" data-filter="modern">CONTEMPORÁNEOS</button>
-      </div>
-      <div class="product-grid">
-        <article class="product-card" data-category="classic" data-theme="champagne" data-name="Rolex Submariner Date 41" data-price="Consultar precio">
-          <button class="product-visual tilt" data-product="0" aria-label="Ver detalles de Rolex Submariner Date 41"><img src="https://mendelandjay.com/assets/hero-watch-BIOQ7gNQ.jpg" alt="Fotografía ilustrativa de Rolex Submariner Date 41" loading="lazy" decoding="async"><span class="product-index">01 / 04</span><span class="product-open">↗</span></button>
-          <button class="favorite-toggle" type="button" data-favorite="0" aria-label="Añadir Rolex Submariner Date 41 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
-          <div class="product-meta"><div><p>ROLEX / OYSTER PERPETUAL</p><h3>Rolex Submariner Date 41</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CLÁSICO</span></div>
-          <div class="product-actions">
-            <button class="details-link" data-product="0">VER DETALLES <span>↗</span></button>
-            <button class="add-cart-button" type="button" data-add-to-cart="0">AÑADIR A BOLSA <span>＋</span></button>
-          </div>
-        </article>
-        <article class="product-card" data-category="modern" data-theme="jade" data-name="Omega Speedmaster Moonwatch" data-price="Consultar precio">
-          <button class="product-visual tilt" data-product="1" aria-label="Ver detalles de Omega Speedmaster Moonwatch"><img src="https://www.catalogshot.com/assets/product-video-C8BGTqPO.jpg" alt="Fotografía ilustrativa de Omega Speedmaster Moonwatch" loading="lazy" decoding="async"><span class="product-index">02 / 04</span><span class="product-open">↗</span></button>
-          <button class="favorite-toggle" type="button" data-favorite="1" aria-label="Añadir Omega Speedmaster Moonwatch a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
-          <div class="product-meta"><div><p>OMEGA / SPEEDMASTER</p><h3>Omega Speedmaster Moonwatch</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CONTEMPORÁNEO</span></div>
-          <div class="product-actions">
-            <button class="details-link" data-product="1">VER DETALLES <span>↗</span></button>
-            <button class="add-cart-button" type="button" data-add-to-cart="1">AÑADIR A BOLSA <span>＋</span></button>
-          </div>
-        </article>
-        <article class="product-card" data-category="classic" data-theme="bronze" data-name="Cartier Santos de Cartier" data-price="Consultar precio">
-          <button class="product-visual tilt" data-product="2" aria-label="Ver detalles de Cartier Santos de Cartier"><img src="https://dict.dreamdecoder.me/static/symbols/gold-wristwatch-dreams-meaning/intro.webp" alt="Fotografía ilustrativa de Cartier Santos de Cartier" loading="lazy" decoding="async"><span class="product-index">03 / 04</span><span class="product-open">↗</span></button>
-          <button class="favorite-toggle" type="button" data-favorite="2" aria-label="Añadir Cartier Santos de Cartier a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
-          <div class="product-meta"><div><p>CARTIER / SANTOS</p><h3>Cartier Santos de Cartier</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CLÁSICO</span></div>
-          <div class="product-actions">
-            <button class="details-link" data-product="2">VER DETALLES <span>↗</span></button>
-            <button class="add-cart-button" type="button" data-add-to-cart="2">AÑADIR A BOLSA <span>＋</span></button>
-          </div>
-        </article>
-        <article class="product-card" data-category="modern" data-theme="midnight" data-name="Tudor Black Bay 58" data-price="Consultar precio">
-          <button class="product-visual tilt" data-product="3" aria-label="Ver detalles de Tudor Black Bay 58"><img src="https://zsky.ai/images/gallery/product_01_luxury_watch.png" alt="Fotografía ilustrativa de Tudor Black Bay 58" loading="lazy" decoding="async"><span class="product-index">04 / 04</span><span class="product-open">↗</span></button>
-          <button class="favorite-toggle" type="button" data-favorite="3" aria-label="Añadir Tudor Black Bay 58 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
-          <div class="product-meta"><div><p>TUDOR / BLACK BAY</p><h3>Tudor Black Bay 58</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CONTEMPORÁNEO</span></div>
-          <div class="product-actions">
-            <button class="details-link" data-product="3">VER DETALLES <span>↗</span></button>
-            <button class="add-cart-button" type="button" data-add-to-cart="3">AÑADIR A BOLSA <span>＋</span></button>
-          </div>
-        </article>
-
-        <article class="product-card" data-category="modern" data-theme="midnight" data-name="TAG Heuer Carrera Chronograph" data-price="Consultar precio"><button class="product-visual tilt" data-product="4" aria-label="Ver detalles de TAG Heuer Carrera Chronograph"><img src="https://midjourney.ing/images/prompts/product-photography/product-luxury.webp" alt="Fotografía ilustrativa de TAG Heuer Carrera Chronograph" loading="lazy" decoding="async"><span class="product-index">05 / 08</span><span class="product-open">↗</span></button><button class="favorite-toggle" type="button" data-favorite="4" aria-label="Añadir TAG Heuer Carrera Chronograph a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button><div class="product-meta"><div><p>TAG HEUER / CARRERA</p><h3>TAG Heuer Carrera Chronograph</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CONTEMPORÁNEO</span></div><div class="product-actions"><button class="details-link" data-product="4">VER DETALLES <span>↗</span></button><button class="add-cart-button" type="button" data-add-to-cart="4">AÑADIR A BOLSA <span>＋</span></button></div></article>
-        <article class="product-card" data-category="modern" data-theme="bronze" data-name="Breitling Navitimer B01 Chronograph 43" data-price="Consultar precio"><button class="product-visual tilt" data-product="5" aria-label="Ver detalles de Breitling Navitimer B01 Chronograph 43"><img src="https://jewelerstrend.com/images/hero-watch-a.jpg" alt="Fotografía ilustrativa de Breitling Navitimer B01 Chronograph 43" loading="lazy" decoding="async"><span class="product-index">06 / 08</span><span class="product-open">↗</span></button><button class="favorite-toggle" type="button" data-favorite="5" aria-label="Añadir Breitling Navitimer B01 Chronograph 43 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button><div class="product-meta"><div><p>BREITLING / NAVITIMER</p><h3>Breitling Navitimer B01 Chronograph 43</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>AVIACIÓN</span></div><div class="product-actions"><button class="details-link" data-product="5">VER DETALLES <span>↗</span></button><button class="add-cart-button" type="button" data-add-to-cart="5">AÑADIR A BOLSA <span>＋</span></button></div></article>
-        <article class="product-card" data-category="classic" data-theme="champagne" data-name="IWC Portugieser Chronograph" data-price="Consultar precio"><button class="product-visual tilt" data-product="6" aria-label="Ver detalles de IWC Portugieser Chronograph"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=85" alt="Fotografía ilustrativa de IWC Portugieser Chronograph" loading="lazy" decoding="async"><span class="product-index">07 / 08</span><span class="product-open">↗</span></button><button class="favorite-toggle" type="button" data-favorite="6" aria-label="Añadir IWC Portugieser Chronograph a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button><div class="product-meta"><div><p>IWC SCHAFFHAUSEN / PORTUGIESER</p><h3>IWC Portugieser Chronograph</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CLÁSICO</span></div><div class="product-actions"><button class="details-link" data-product="6">VER DETALLES <span>↗</span></button><button class="add-cart-button" type="button" data-add-to-cart="6">AÑADIR A BOLSA <span>＋</span></button></div></article>
-        <article class="product-card" data-category="classic" data-theme="jade" data-name="Grand Seiko White Birch SLGA009" data-price="Consultar precio"><button class="product-visual tilt" data-product="7" aria-label="Ver detalles de Grand Seiko White Birch SLGA009"><img src="https://files.idyllic.app/files/static/4265856?optimizer=image&width=1080" alt="Fotografía ilustrativa de Grand Seiko White Birch SLGA009" loading="lazy" decoding="async"><span class="product-index">08 / 08</span><span class="product-open">↗</span></button><button class="favorite-toggle" type="button" data-favorite="7" aria-label="Añadir Grand Seiko White Birch SLGA009 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button><div class="product-meta"><div><p>GRAND SEIKO / EVOLUTION 9</p><h3>Grand Seiko White Birch SLGA009</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>ALTA RELOJERÍA</span></div><div class="product-actions"><button class="details-link" data-product="7">VER DETALLES <span>↗</span></button><button class="add-cart-button" type="button" data-add-to-cart="7">AÑADIR A BOLSA <span>＋</span></button></div></article>
-      </div>
-      <p class="catalog-note">Los nombres corresponden a modelos reales. Las fotografías son ilustrativas y no representan necesariamente la referencia exacta ni disponibilidad en inventario. Precios y autenticidad sujetos a confirmación.</p>
-    </section>
-
-    <section class="craft" id="craft">
-      <div class="craft-light" aria-hidden="true"></div>
-      <div class="craft-image"></div><div class="craft-overlay"></div>
-      <div class="craft-content section-pad">
-        <p class="eyebrow reveal">DISEÑO Y PRECISIÓN</p>
-        <h2 class="reveal">La belleza<br>está en lo<br><em>invisible.</em></h2>
-        <p class="craft-text reveal">La precisión no siempre se ve a primera vista. Vive en las proporciones, en el movimiento y en cada decisión de diseño que convierte un instrumento en una pieza memorable.</p>
-        <a href="#journal" class="text-link reveal">DESCUBRE NUESTRA VISIÓN <span>↗</span></a>
-      </div>
-      
-    </section>
-
-    <section class="statement section-pad" id="journal">
-      <p class="eyebrow reveal">UNA DECLARACIÓN DE CARÁCTER</p>
-      <div class="statement-layout"><h2 class="reveal">Tu tiempo.<br><em>Tu legado.</em></h2><div class="statement-side reveal"><p>Una elección personal. Una presencia que permanece mucho después de que el momento termina.</p><span>TIME IS YOUR LEGACY.</span></div></div>
+      <span class="philosophy-coordinate" aria-hidden="true">A STUDY IN FORM / 001</span>
     </section>
 
     <section class="private section-pad" id="contact">
-      <div class="private-halo" aria-hidden="true"></div>
-      <p class="eyebrow reveal">SELECCIÓN PRIVADA</p>
-      <h2 class="reveal">Una pieza<br><em>para tu historia.</em></h2>
-      <p class="private-copy reveal">Permítenos ayudarte a encontrar el reloj que hable tu mismo lenguaje.</p>
-      <a class="private-cta reveal" href="#collection"><span>EXPLORAR LA COLECCIÓN</span><b>↗</b></a>
+      <div class="private-orbit" aria-hidden="true"></div>
+      <div class="section-kicker"><span>05 — PRIVATE SELECTION</span><span>THE NEXT CHAPTER IS YOURS</span></div>
+      <p class="eyebrow">TU SIGUIENTE PIEZA</p>
+      <h2>Encuentra la que<br><em>habla tu lenguaje.</em></h2>
+      <p class="private-copy">Guarda tus favoritas, reúne tu selección y prepara una solicitud de información. Cada detalle debe estar claro antes de decidir.</p>
+      <div class="private-actions">
+        <a class="button button-light" href="#collection">Volver a la colección <span>↗</span></a>
+        <button class="text-button" type="button" data-commerce-open="cart">Ver mi selección <span>↗</span></button>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="wordmark footer-mark" href="#home"><span>THE ART</span><small>OF TIME</small></a>
-    <p>TIME IS YOUR LEGACY.</p><span>© 2026 THE ART OF TIME</span><a href="#home">VOLVER ARRIBA ↑</a>
+    <a class="wordmark footer-wordmark" href="#home"><span>THE ART</span><small>OF TIME</small></a>
+    <p>TIME IS YOUR LEGACY.</p>
+    <span>© <span data-current-year>2027</span> THE ART OF TIME</span>
+    <a href="#home">VOLVER ARRIBA ↑</a>
   </footer>
 
-  <dialog class="product-dialog" aria-labelledby="dialog-title">
-    <button class="dialog-close" aria-label="Cerrar">×</button>
-    <div class="dialog-image"><img id="dialog-image" alt=""></div>
-    <div class="dialog-copy"><p class="eyebrow">THE ART OF TIME — PRIVATE SELECTION</p><h2 id="dialog-title">Rolex Submariner Date 41</h2><p class="dialog-description">Una pieza seleccionada por su diseño, carácter y presencia. Solicita información para conocer sus detalles y disponibilidad.</p><span class="dialog-price">PRECIO Y DISPONIBILIDAD BAJO CONSULTA</span><div class="dialog-film"><video id="dialog-film" src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-02.mp4" muted loop playsinline controls preload="auto" poster="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1100&q=82" aria-label="Retrato cinematográfico de la pieza"></video><button class="dialog-film-toggle" id="dialog-film-toggle" type="button" aria-controls="dialog-film">REPRODUCIR PELÍCULA</button></div><div class="dialog-commerce-actions">
-      <button class="add-cart-button" id="dialog-add-cart" type="button" data-add-to-cart="0">AÑADIR A BOLSA <span>＋</span></button>
-      <button class="favorite-toggle dialog-favorite-toggle" id="dialog-favorite" type="button" data-favorite="0" aria-label="Añadir a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" data-product-close aria-label="Cerrar detalle">×</button>
+    <div class="dialog-visual"><div class="dialog-glow"></div><img data-dialog-image alt=""></div>
+    <div class="dialog-copy">
+      <p class="eyebrow">THE ART OF TIME / PRIVATE SELECTION</p>
+      <span class="dialog-category" data-dialog-category></span>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-description" data-dialog-description></p>
+      <div class="dialog-price"><span>PRECIO Y DISPONIBILIDAD</span><strong>BAJO CONSULTA</strong></div>
+      <div class="dialog-actions">
+        <button class="button button-light" type="button" data-dialog-add>Añadir a bolsa <span>＋</span></button>
+        <button class="dialog-favorite" type="button" data-dialog-favorite aria-pressed="false" aria-label="Añadir a favoritos">♡</button>
+      </div>
+      <p class="dialog-disclaimer">La referencia, las características, la documentación y la disponibilidad deben confirmarse antes de cualquier compra.</p>
     </div>
-    <a class="dialog-contact" id="dialog-contact" href="#collection">SEGUIR EXPLORANDO ↗</a></div>
   </dialog>
+
   <dialog class="commerce-dialog" id="commerce-dialog" aria-labelledby="commerce-title">
-    <div class="commerce-dialog-head">
-      <div><p class="eyebrow">YOUR PRIVATE SELECTION</p><h2 id="commerce-title">Tu bolsa</h2></div>
-      <button class="commerce-close" type="button" data-commerce-close aria-label="Cerrar">×</button>
+    <div class="commerce-head">
+      <div><p class="eyebrow">YOUR PRIVATE SELECTION</p><h2 id="commerce-title">Tu bolsa.</h2></div>
+      <button class="commerce-close" type="button" data-commerce-close aria-label="Cerrar bolsa">×</button>
     </div>
-    <div class="commerce-tabs" role="tablist" aria-label="Tu selección">
-      <button type="button" class="commerce-tab is-active" role="tab" aria-selected="true" data-commerce-tab="cart">Bolsa <span data-cart-count>0</span></button>
-      <button type="button" class="commerce-tab" role="tab" aria-selected="false" data-commerce-tab="favorites">Favoritos <span data-favorite-count>0</span></button>
+    <div class="commerce-tabs" role="tablist" aria-label="Bolsa y favoritos">
+      <button class="commerce-tab is-active" type="button" role="tab" aria-selected="true" data-commerce-tab="cart">Bolsa <span data-cart-count>0</span></button>
+      <button class="commerce-tab" type="button" role="tab" aria-selected="false" data-commerce-tab="favorites">Favoritos <span data-favorite-count>0</span></button>
     </div>
     <div class="commerce-items" id="commerce-items" aria-live="polite"></div>
-    <div class="commerce-dialog-foot" id="commerce-dialog-foot"></div>
+    <div class="commerce-foot" id="commerce-foot"></div>
   </dialog>
   <div class="store-toast" id="store-toast" role="status" aria-live="polite"></div>
-  <script src="./script.js"></script>
-  <script src="./immersive.js"></script>
-  <script src="./storefront.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
