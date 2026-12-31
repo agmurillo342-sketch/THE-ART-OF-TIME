@@ -74,9 +74,31 @@
   const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.product-card')];
   filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});const type=button.dataset.filter;cards.forEach(card=>card.classList.toggle('is-hidden',type!=='all'&&card.dataset.category!==type))}));
 
-  const productData=[...document.querySelectorAll('.product-card')].map(card=>({name:card.dataset.name||card.querySelector('h3')?.textContent?.trim(),image:card.querySelector('.product-visual img')?.currentSrc||card.querySelector('.product-visual img')?.src,alt:card.querySelector('.product-visual img')?.alt||'Reloj de la colección'}));
+  const productData=[...document.querySelectorAll('.product-card')].map(card=>({name:card.dataset.name||card.querySelector('h3')?.textContent?.trim(),theme:card.dataset.theme||'champagne',image:card.querySelector('.product-visual img')?.currentSrc||card.querySelector('.product-visual img')?.src,alt:card.querySelector('.product-visual img')?.alt||'Reloj de la colección'}));
   const dialog=document.querySelector('.product-dialog'),title=document.querySelector('#dialog-title'),image=document.querySelector('#dialog-image'),contact=document.querySelector('#dialog-contact');
-  document.querySelectorAll('[data-product]').forEach(trigger=>trigger.addEventListener('click',()=>{const item=productData[Number(trigger.dataset.product)];if(!item||!dialog)return;title.textContent=item.name;image.src=item.image;image.alt=item.alt;if(contact)contact.href='https://wa.me/?text='+encodeURIComponent('Hola, quiero información sobre '+item.name+' de THE ART OF TIME.');dialog.showModal()}));
-  document.querySelector('.dialog-close')?.addEventListener('click',()=>dialog?.close());
-  dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+  const hero=document.querySelector('.hero'),heroImage=document.querySelector('.hero-image'),heroWatch=document.querySelector('.hero-watch'),themeLabel=document.querySelector('[data-hero-theme-label]');
+  const dialogFilm=document.querySelector('#dialog-film');
+  const themeNames={champagne:'CHAMPAGNE / SIGNATURE',jade:'JADE / MODERN',bronze:'BRONZE / HERITAGE',midnight:'MIDNIGHT / AVANT-GARDE'};
+  function applyProductTheme(item){
+    if(!hero||!item)return;
+    hero.dataset.theme=item.theme;
+    if(heroImage)heroImage.style.backgroundImage='url("'+item.image+'")';
+    if(heroWatch){heroWatch.style.opacity='0';window.setTimeout(()=>{heroWatch.src=item.image;heroWatch.style.opacity='1'},180)}
+    if(themeLabel)themeLabel.textContent=themeNames[item.theme]||'THE ART OF TIME';
+  }
+  document.querySelectorAll('[data-product]').forEach(trigger=>trigger.addEventListener('click',()=>{
+    const item=productData[Number(trigger.dataset.product)];
+    if(!item||!dialog)return;
+    applyProductTheme(item);
+    title.textContent=item.name;
+    image.src=item.image;
+    image.alt=item.alt;
+    if(contact)contact.href='#collection';
+    dialog.showModal();
+    if(dialogFilm){dialogFilm.currentTime=0;dialogFilm.play().catch(()=>{});}
+  }));
+  function closeProductDialog(){dialogFilm?.pause();dialog?.close();}
+  document.querySelector('.dialog-close')?.addEventListener('click',closeProductDialog);
+  dialog?.addEventListener('click',event=>{if(event.target===dialog)closeProductDialog()});
+  dialog?.addEventListener('close',()=>dialogFilm?.pause());
 })();
