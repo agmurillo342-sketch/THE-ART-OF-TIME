@@ -122,7 +122,7 @@
       }, reduceMotion ? 0 : 170);
     }
     if (heroIndex) heroIndex.textContent = String(product.id + 1).padStart(2,'0') + ' / 16';
-    if (heroLabel) heroLabel.textContent = product.house;
+    if (heroLabel) heroLabel.textContent = 'THE SIGNATURE EDIT';
   }
 
   $$('[data-home-watch]').forEach(button => {
