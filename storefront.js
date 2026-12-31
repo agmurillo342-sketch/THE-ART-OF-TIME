@@ -362,13 +362,11 @@
     const mobile = window.matchMedia('(max-width: 650px)').matches;
     let progress = 0;
 
-    if (mobile) {
-      progress = clamp((window.innerHeight - rect.top) / (rect.height + window.innerHeight), 0, 1);
-    } else {
-      const visiblePinHeight = journeyPin?.getBoundingClientRect().height || window.innerHeight;
-      const distance = Math.max(1, rect.height - visiblePinHeight);
-      progress = clamp((-rect.top) / distance, 0, 1);
-    }
+    // Keep the entire four-stage experience pinned on every viewport.
+    // Progress advances only while the user scrolls through the dedicated journey section.
+    const visiblePinHeight = journeyPin?.getBoundingClientRect().height || window.innerHeight;
+    const distance = Math.max(1, rect.height - visiblePinHeight);
+    progress = clamp((-rect.top) / distance, 0, 1);
 
     journey.style.setProperty('--journey-progress', progress.toFixed(4));
     if (journeyFill) journeyFill.style.transform = mobile
