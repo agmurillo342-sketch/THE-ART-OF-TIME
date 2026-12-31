@@ -193,7 +193,7 @@
       commerceFoot.innerHTML = `
         <p class="commerce-note">Esta bolsa funciona como solicitud de cotización. No se realiza ningún cobro en línea y la disponibilidad se confirma contigo.</p>
         <div class="commerce-foot-row"><span>${itemCount()} PIEZA(S) SELECCIONADA(S)</span><strong>Precio a confirmar</strong></div>
-        <button class="commerce-primary" type="button" data-copy-request>Enviar solicitud por WhatsApp</button>
+        <button class="commerce-primary" type="button" data-copy-request>Copiar solicitud de cotización</button>
         <button class="commerce-secondary" type="button" data-commerce-close>Seguir explorando</button>`;
     } else {
       commerceFoot.innerHTML = `
@@ -203,7 +203,7 @@
     }
   }
 
-  function sendRequestToWhatsApp() {
+  async function copyRequest() {
     const lines = Object.keys(cart)
       .filter(id => products.has(id) && cart[id] > 0)
       .map(id => '• ' + products.get(id).name + ' — Cantidad: ' + cart[id] + ' — Precio: por confirmar');
@@ -215,7 +215,17 @@
       '',
       'Por favor, confirmen precio, disponibilidad, características y opciones de entrega.'
     ].join('\n');
-    window.open('https://wa.me/?text=' + encodeURIComponent(request), '_blank', 'noopener,noreferrer');
+    try {
+      await navigator.clipboard.writeText(request);
+      showToast('Solicitud copiada. Puedes pegarla en tu canal de atención.');
+    } catch {
+      const field=document.createElement('textarea');
+      field.value=request;field.setAttribute('readonly','');
+      field.style.position='fixed';field.style.opacity='0';
+      document.body.appendChild(field);field.select();
+      const copied=document.execCommand('copy');field.remove();
+      showToast(copied?'Solicitud copiada. Puedes pegarla en tu canal de atención.':'No se pudo copiar la solicitud. Inténtalo de nuevo.');
+    }
   }
 
   document.addEventListener('click', event => {
@@ -283,7 +293,7 @@
     }
 
     if (event.target.closest('[data-copy-request]')) {
-      sendRequestToWhatsApp();
+      copyRequest();
       return;
     }
 
@@ -349,7 +359,7 @@
       : `scaleX(${progress})`;
 
     const activeIndex = Math.min(journeySteps.length - 1, Math.floor(progress * journeySteps.length));
-    journeySteps.forEach((step, index) => step.classList.toggle('is-active', index <= activeIndex));
+    journeySteps.forEach((step, index) => { const active=index===activeIndex; step.classList.toggle('is-active',active); if(active) step.setAttribute('aria-current','step'); else step.removeAttribute('aria-current'); });
     if (journeyCount && journeySteps.length) {
       journeyCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(journeySteps.length).padStart(2, '0')}`;
     }
