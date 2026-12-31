@@ -135,6 +135,7 @@
     image.alt=item.alt;
     if(contact)contact.href='#collection';
     dialog.showModal();
+    cinematicVideos.forEach(video=>video.pause());
     if(dialogFilm){dialogFilm.currentTime=0;dialogFilm.play().catch(()=>{});}
   }));
   function closeProductDialog(){dialogFilm?.pause();dialog?.close();}
