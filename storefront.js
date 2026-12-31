@@ -193,7 +193,7 @@
       commerceFoot.innerHTML = `
         <p class="commerce-note">Esta bolsa funciona como solicitud de cotización. No se realiza ningún cobro en línea y la disponibilidad se confirma contigo.</p>
         <div class="commerce-foot-row"><span>${itemCount()} PIEZA(S) SELECCIONADA(S)</span><strong>Precio a confirmar</strong></div>
-        <button class="commerce-primary" type="button" data-copy-request>Copiar solicitud de cotización</button>
+        <button class="commerce-primary" type="button" data-copy-request>Enviar solicitud por WhatsApp</button>
         <button class="commerce-secondary" type="button" data-commerce-close>Seguir explorando</button>`;
     } else {
       commerceFoot.innerHTML = `
@@ -203,10 +203,10 @@
     }
   }
 
-  async function copyRequest() {
+  function sendRequestToWhatsApp() {
     const lines = Object.keys(cart)
       .filter(id => products.has(id) && cart[id] > 0)
-      .map(id => `• ${products.get(id).name} — Cantidad: ${cart[id]} — Precio: por confirmar`);
+      .map(id => '• ' + products.get(id).name + ' — Cantidad: ' + cart[id] + ' — Precio: por confirmar');
     if (!lines.length) return;
     const request = [
       'Hola, quiero solicitar información y cotización de estas piezas de THE ART OF TIME:',
@@ -215,26 +215,7 @@
       '',
       'Por favor, confirmen precio, disponibilidad, características y opciones de entrega.'
     ].join('\n');
-
-    try {
-      if (navigator.clipboard?.writeText && window.isSecureContext) {
-        await navigator.clipboard.writeText(request);
-      } else {
-        const field = document.createElement('textarea');
-        field.value = request;
-        field.setAttribute('readonly', '');
-        field.style.position = 'fixed';
-        field.style.opacity = '0';
-        document.body.appendChild(field);
-        field.select();
-        const copied = document.execCommand('copy');
-        field.remove();
-        if (!copied) throw new Error('Clipboard unavailable');
-      }
-      showToast('Solicitud copiada. Ya puedes pegarla en tu canal de atención.');
-    } catch {
-      showToast('No se pudo copiar. Inténtalo de nuevo desde tu navegador.');
-    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(request), '_blank', 'noopener,noreferrer');
   }
 
   document.addEventListener('click', event => {
@@ -302,7 +283,7 @@
     }
 
     if (event.target.closest('[data-copy-request]')) {
-      copyRequest();
+      sendRequestToWhatsApp();
       return;
     }
 
