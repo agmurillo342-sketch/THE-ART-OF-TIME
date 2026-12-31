@@ -79,31 +79,53 @@
   const hero=document.querySelector('.hero'),heroImage=document.querySelector('.hero-image'),heroWatch=document.querySelector('.hero-watch'),themeLabel=document.querySelector('[data-hero-theme-label]');
   const dialogFilm=document.querySelector('#dialog-film');
   const themeNames={champagne:'CHAMPAGNE / SIGNATURE',jade:'JADE / MODERN',bronze:'BRONZE / HERITAGE',midnight:'MIDNIGHT / AVANT-GARDE'};
+  let themeSwapToken=0;
   function applyProductTheme(item,index){
     if(!hero||!item)return;
+    const token=++themeSwapToken;
     hero.dataset.theme=item.theme;
     document.documentElement.dataset.watchTheme=item.theme;
-    if(heroImage)heroImage.style.backgroundImage='url("'+item.image+'")';
-    if(heroWatch){
-      heroWatch.style.opacity='0';
-      window.setTimeout(()=>{heroWatch.src=item.image;heroWatch.style.opacity='1'},180);
-    }
-    if(themeLabel)themeLabel.textContent=themeNames[item.theme]||'THE ART OF TIME';
     document.querySelectorAll('[data-home-watch]').forEach(button=>{
       const active=Number(button.dataset.homeWatch)===index;
       button.classList.toggle('is-active',active);
       button.setAttribute('aria-pressed',String(active));
     });
+    if(heroImage){
+      heroImage.classList.add('is-changing');
+      window.setTimeout(()=>{
+        if(token!==themeSwapToken)return;
+        heroImage.style.backgroundImage='url("'+item.image+'")';
+        heroImage.classList.remove('is-changing');
+      },reduceMotion?0:220);
+    }
+    if(heroWatch){
+      heroWatch.style.opacity='0';
+      window.setTimeout(()=>{
+        if(token!==themeSwapToken)return;
+        heroWatch.src=item.image;
+        heroWatch.style.opacity='1';
+      },reduceMotion?0:220);
+    }
+    if(themeLabel)themeLabel.textContent=themeNames[item.theme]||'THE ART OF TIME';
   }
-  document.querySelectorAll('[data-home-watch]').forEach(button=>{
+  const homeWatchButtons=[...document.querySelectorAll('[data-home-watch]')];
+  homeWatchButtons.forEach((button,index)=>{
     button.addEventListener('click',()=>{
-      const index=Number(button.dataset.homeWatch);
-      const item=productData[index];
-      if(item)applyProductTheme(item,index);
+      const item=productData[Number(button.dataset.homeWatch)];
+      if(item)applyProductTheme(item,Number(button.dataset.homeWatch));
+    });
+    button.addEventListener('keydown',event=>{
+      if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+      event.preventDefault();
+      const next=event.key==='Home'?0:event.key==='End'?homeWatchButtons.length-1:
+        (index+(event.key==='ArrowRight'?1:-1)+homeWatchButtons.length)%homeWatchButtons.length;
+      homeWatchButtons[next]?.focus();
+      homeWatchButtons[next]?.click();
+      homeWatchButtons[next]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduceMotion?'auto':'smooth'});
     });
   });
-  // The initial home selection and the rest of the page share one visual identity.
   if(productData[0])applyProductTheme(productData[0],0);
+
   document.querySelectorAll('[data-product]').forEach(trigger=>trigger.addEventListener('click',()=>{
     const item=productData[Number(trigger.dataset.product)];
     if(!item||!dialog)return;
@@ -118,5 +140,27 @@
   function closeProductDialog(){dialogFilm?.pause();dialog?.close();}
   document.querySelector('.dialog-close')?.addEventListener('click',closeProductDialog);
   dialog?.addEventListener('click',event=>{if(event.target===dialog)closeProductDialog()});
-  dialog?.addEventListener('close',()=>dialogFilm?.pause());
+  dialog?.addEventListener('close',()=>{
+    dialogFilm?.pause();
+    cinematicVideos.forEach(video=>{if(video.dataset.inView==='true')video.play().catch(()=>{});});
+  });
+
+  // Keep showcase films lightweight: load/play only while visible and motion is allowed.
+  const cinematicVideos=[...document.querySelectorAll('[data-cinematic-video]')];
+  const saveData=navigator.connection?.saveData===true;
+  if(reduceMotion||saveData){
+    cinematicVideos.forEach(video=>{video.removeAttribute('autoplay');video.preload='none';video.pause();});
+  }else if('IntersectionObserver' in window){
+    const filmObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        const video=entry.target;
+        video.dataset.inView=String(entry.isIntersecting);
+        if(entry.isIntersecting){
+          video.preload='auto';
+          video.play().catch(()=>{});
+        }else video.pause();
+      });
+    },{threshold:.2,rootMargin:'120px 0px'});
+    cinematicVideos.forEach(video=>filmObserver.observe(video));
+  }else cinematicVideos.forEach(video=>video.play().catch(()=>{}));
 })();
