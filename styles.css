@@ -110,7 +110,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:400;line-height
 .wordmark small{margin-top:7px;color:var(--accent);font:500 10px/1.1 var(--font-ui);letter-spacing:.38em}
 .icon-sprite symbol{stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 /* Shared header */
-.site-header{position:fixed;z-index:var(--z-header);inset:0 0 auto;display:grid;grid-template-columns:minmax(145px,1fr) auto minmax(145px,1fr);align-items:center;gap:clamp(18px,3vw,46px);height:92px;padding:0 var(--gutter);border-bottom:1px solid transparent;isolation:isolate;transition:border-color var(--duration-base) var(--ease)}
+.site-header{position:fixed;z-index:var(--z-header);inset:0 0 auto;display:grid;grid-template-columns:minmax(145px,1fr) auto minmax(145px,1fr);align-items:center;gap:clamp(18px,3vw,46px);height:92px;padding:0 var(--gutter);border-bottom:1px solid transparent;isolation:isolate;transition:opacity var(--duration-base) var(--ease)}
 .site-header:before{content:"";position:absolute;z-index:-1;inset:0;background:rgba(9,9,11,.88);backdrop-filter:blur(18px);opacity:0;transition:opacity var(--duration-base) var(--ease)}
 .site-header.scrolled{border-color:var(--hairline)}
 .site-header.scrolled:before{opacity:1}
@@ -121,7 +121,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:400;line-height
 .nav a:hover:after,.nav a[aria-current=location]:after{transform:scaleX(1)}
 .nav .nav-concierge{color:var(--accent-hover)}
 .nav .nav-concierge:after{transform:scaleX(1);opacity:.6}
-.nav .icon{width:15px;height:15px}
+.nav .icon{width:16px;height:16px}
 .commerce-actions{display:flex;justify-content:flex-end;align-items:center;gap:clamp(14px,1.8vw,26px)}
 .commerce-trigger{display:inline-flex;align-items:center;gap:8px;padding:8px 0;border:0;background:none;color:var(--text-secondary);cursor:pointer}
 .commerce-trigger .icon{width:19px;height:19px;color:var(--accent)}
@@ -224,7 +224,7 @@ body:after{content:"";position:fixed;z-index:var(--z-grain);inset:0;pointer-even
 .product-number{position:absolute;z-index:2;top:16px;left:16px;color:var(--text-muted);font-size:.65rem;font-variant-numeric:tabular-nums}
 .product-category{position:absolute;z-index:2;right:15px;bottom:15px;color:var(--text-secondary);font-size:.63rem}
 .product-open{position:absolute;z-index:3;right:13px;top:13px;display:grid;place-items:center;width:31px;height:31px;border:1px solid var(--hairline-accent);border-radius:50%;background:rgba(var(--canvas-rgb),.5);color:var(--accent);opacity:0;transform:translateY(4px);transition:opacity var(--duration-base) var(--ease),transform var(--duration-base) var(--ease)}
-.product-open .icon{width:15px;height:15px}
+.product-open .icon{width:16px;height:16px}
 .product-visual:hover .product-open,.product-visual:focus-visible .product-open{opacity:1;transform:none}
 .favorite-toggle{position:absolute;z-index:5;top:13px;left:13px;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(var(--text-rgb),.18);border-radius:50%;background:rgba(var(--canvas-rgb),.62);backdrop-filter:blur(9px);color:var(--text-secondary);cursor:pointer;transition:transform var(--duration-base) var(--ease),opacity var(--duration-base) var(--ease)}
 .favorite-toggle .icon{width:17px;height:17px}
@@ -321,7 +321,7 @@ body:after{content:"";position:fixed;z-index:var(--z-grain);inset:0;pointer-even
 .footer>p,.footer>span,.footer>a:last-child{margin:0;color:var(--text-muted);font-size:.68rem;letter-spacing:.17em}
 .footer>p{color:var(--accent)}
 .footer>a:last-child{display:inline-flex;align-items:center;justify-self:end;gap:10px}
-.footer .icon{width:15px;height:15px;color:var(--accent)}
+.footer .icon{width:16px;height:16px;color:var(--accent)}
 /* Detail modal */
 .product-dialog,.commerce-dialog{position:fixed;max-width:none;max-height:none;padding:0;border:1px solid var(--hairline-accent);background:var(--surface-raised);color:var(--text);box-shadow:var(--shadow-deep)}
 .product-dialog{inset:0;margin:auto;width:min(980px,92vw);max-height:min(820px,90svh);overflow:auto;grid-template-columns:.95fr 1fr}
