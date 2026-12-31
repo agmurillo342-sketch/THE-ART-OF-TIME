@@ -79,12 +79,15 @@
   const hero=document.querySelector('.hero'),heroImage=document.querySelector('.hero-image'),heroWatch=document.querySelector('.hero-watch'),themeLabel=document.querySelector('[data-hero-theme-label]');
   const dialogFilm=document.querySelector('#dialog-film');
   const themeNames={champagne:'CHAMPAGNE / SIGNATURE',jade:'JADE / MODERN',bronze:'BRONZE / HERITAGE',midnight:'MIDNIGHT / AVANT-GARDE'};
+  const themeChrome={champagne:'#0a0c0a',jade:'#08110e',bronze:'#100b09',midnight:'#080c14'};
+  const themeColorMeta=document.querySelector('meta[name="theme-color"]');
   let themeSwapToken=0;
   function applyProductTheme(item,index){
     if(!hero||!item)return;
     const token=++themeSwapToken;
     hero.dataset.theme=item.theme;
     document.documentElement.dataset.watchTheme=item.theme;
+    if(themeColorMeta)themeColorMeta.setAttribute('content',themeChrome[item.theme]||themeChrome.champagne);
     document.querySelectorAll('[data-home-watch]').forEach(button=>{
       const active=Number(button.dataset.homeWatch)===index;
       button.classList.toggle('is-active',active);
