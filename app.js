@@ -428,7 +428,9 @@
     journeyFrame = 0;
     if (!journey || reduceMotion) return;
     const rect = journey.getBoundingClientRect();
-    const distance = Math.max(1,journey.offsetHeight - window.innerHeight);
+    const stickyPanel = journey.querySelector('.journey-sticky');
+    const pinnedHeight = stickyPanel?.getBoundingClientRect().height || window.innerHeight;
+    const distance = Math.max(1,journey.offsetHeight - pinnedHeight);
     const progress = clamp((-rect.top) / distance,0,1);
     const stage = Math.min(3,Math.floor(progress * 4));
     if (journeyProgress) journeyProgress.style.transform = 'scaleY(' + progress + ')';
@@ -438,6 +440,7 @@
       if (journeyImage && activeProduct) {
         journeyImage.style.opacity = '0';
         window.setTimeout(() => {
+          if (currentJourneyStage !== stage) return;
           journeyImage.src = productImage(activeProduct);
           journeyImage.alt = 'Ilustración conceptual de ' + activeProduct.name;
           journeyImage.style.opacity = '1';
@@ -463,6 +466,11 @@
     window.addEventListener('resize',scheduleJourney,{passive:true});
     updateJourney();
   } else {
+    const initialJourneyProduct = products[journeyImageProducts[0]];
+    if (journeyImage && initialJourneyProduct) {
+      journeyImage.src = productImage(initialJourneyProduct);
+      journeyImage.alt = 'Ilustración conceptual de ' + initialJourneyProduct.name;
+    }
     journeySteps.forEach(step => step.classList.add('is-active'));
   }
 
