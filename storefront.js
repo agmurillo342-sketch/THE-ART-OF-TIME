@@ -94,6 +94,19 @@
     }
   }
 
+  function animateAction(nodes, id, dataKey, className) {
+    nodes.forEach(node => {
+      if (String(node.dataset[dataKey]) !== String(id)) return;
+      node.classList.remove(className); void node.offsetWidth; node.classList.add(className);
+      window.setTimeout(() => node.classList.remove(className), 650);
+    });
+  }
+  function bumpCommerce(mode) {
+    const button = document.querySelector(mode === 'cart' ? '[data-commerce-open="cart"]' : '[data-commerce-open="favorites"]');
+    if (!button) return;
+    button.classList.remove('is-bumped'); void button.offsetWidth; button.classList.add('is-bumped');
+    window.setTimeout(() => button.classList.remove('is-bumped'), 650);
+  }
   function showToast(message) {
     if (!toast) return;
     toast.textContent = message;
@@ -109,7 +122,9 @@
     persist();
     updateCounters();
     if (commerceDialog?.open) renderCommerce();
-    showToast(`${products.get(id).name} añadida a tu bolsa.`);
+    animateAction(document.querySelectorAll('[data-add-to-cart]'), id, 'addToCart', 'is-added');
+    bumpCommerce('cart');
+    showToast(`${products.get(id).name} añadida a la bolsa.`);
   }
 
   function toggleFavorite(id) {
@@ -121,7 +136,9 @@
       showToast(`${name} eliminada de favoritos.`);
     } else {
       favorites.add(id);
-      showToast(`${name} guardada en favoritos.`);
+      animateAction(document.querySelectorAll('[data-favorite]'), id, 'favorite', 'is-favorite');
+      bumpCommerce('favorites');
+      showToast(`${name} añadida a favoritos.`);
     }
     persist();
     updateCounters();
