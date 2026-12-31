@@ -38,7 +38,8 @@ section:not(.hero)::before{content:"";position:absolute;inset:0;pointer-events:n
 .product-card:hover .product-visual{transform:translateZ(18px)}
 .product-card::after,.watch-film::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--depth-light-x,50%) var(--depth-light-y,50%),rgba(255,255,255,.12),transparent 70%);opacity:0;transition:opacity .35s}
 .depth-active.product-card::after,.depth-active.watch-film::after{opacity:1}
-.hero-stage{transform:translate3d(calc(var(--cursor-parallax-x,0)*-9px),calc(var(--cursor-parallax-y,0)*-7px),0);transition:transform .25s ease-out}
+.hero-stage{transition:transform .25s ease-out}
+@media(min-width:761px){.hero-stage{transform:translate3d(calc(var(--cursor-parallax-x,0)*-9px),calc(var(--cursor-parallax-y,0)*-7px),0)}}
 .hero-product-glow{filter:blur(25px);animation:ambientBreath 6s ease-in-out infinite alternate}
 @keyframes ambientBreath{from{opacity:.42;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
 .product-card:hover,.journey-step:hover{z-index:3}
@@ -50,3 +51,5 @@ section:not(.hero)::before{content:"";position:absolute;inset:0;pointer-events:n
 .favorite-toggle:active,.add-cart-button:active,.commerce-trigger:active{transform:scale(.94)}
 @media(max-width:760px){.hero-stage{transform:translateX(-50%)}.depth-active.product-card,.depth-active.watch-film,.depth-active.journey-step,.depth-active.manifesto-note,.depth-active.statement-side{transform:none}}
 @media(prefers-reduced-motion:reduce){section:not(.hero)::before,.hero-product-glow{animation:none!important;transition:none!important}.depth-active.product-card,.depth-active.watch-film,.depth-active.journey-step,.depth-active.manifesto-note,.depth-active.statement-side{transform:none}}
+
+@media(min-width:761px){.section-pad>* ,.video-showcase>* ,.watch-journey>*{position:relative;z-index:1}}
