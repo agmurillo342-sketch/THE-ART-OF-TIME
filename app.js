@@ -5,7 +5,7 @@
   const saveData = navigator.connection?.saveData === true;
   const prefersHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   const $ = (selector, root = document) => root.querySelector(selector);
-  const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const icon = (name, extra = '') => '<svg class="icon ' + extra + '" aria-hidden="true" focusable="false"><use href="#icon-' + name + '"></use></svg>';
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
