@@ -1,0 +1,39 @@
+/* Mobile redesign, layered watch presentation and motion polish */
+:root{--motion:cubic-bezier(.2,.75,.2,1)}
+.hero-image{opacity:.2;filter:brightness(.3) saturate(.4)}
+.hero-watch{mix-blend-mode:screen;filter:drop-shadow(0 34px 46px rgba(0,0,0,.76)) drop-shadow(0 0 34px rgba(201,173,120,.2))}
+.stage-label{top:82%;left:50%;transform:translateX(-50%);white-space:nowrap}
+.hero-model-name{position:absolute;top:88%;left:50%;transform:translateX(-50%);font:clamp(18px,2vw,27px) var(--serif);white-space:nowrap;color:#eee4d2;text-shadow:0 5px 22px #000}
+.hero-watch-picker{position:absolute;z-index:5;right:5%;bottom:28px;width:min(48%,720px)}
+.watch-picker-label{display:block;margin-bottom:10px;color:#c9ad78;font-size:8px;letter-spacing:.2em}
+.watch-picker-track{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 9px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#9d8054 transparent}
+.watch-picker-card{flex:0 0 auto;min-width:185px;display:flex;align-items:center;gap:12px;padding:11px 14px;text-align:left;border:1px solid rgba(230,211,174,.18);background:rgba(7,17,12,.7);cursor:pointer;scroll-snap-align:start;transition:.4s var(--motion)}
+.watch-picker-card:hover{transform:translateY(-3px);border-color:#c9ad78}
+.watch-picker-card.is-active{border-color:#c9ad78;background:rgba(201,173,120,.16)}
+.watch-picker-card img{display:none!important}.watch-picker-number{font:22px var(--serif);color:#c9ad78}
+.watch-picker-card small{display:block;font-size:7px;letter-spacing:.15em;color:#bca77e;margin-bottom:4px}
+.watch-picker-card strong{display:block;font:15px var(--serif);white-space:nowrap}
+.product-card{animation:cardRise .75s var(--motion) both}
+.product-card:nth-child(2){animation-delay:.06s}.product-card:nth-child(3){animation-delay:.12s}.product-card:nth-child(4){animation-delay:.18s}.product-card:nth-child(n+5){animation-delay:.24s}
+.product-visual img{transition:transform 1s var(--motion),filter .8s}.product-card:hover .product-visual img{transform:scale(1.07)}
+.hero-product-glow{animation:glowPulse 8s ease-in-out infinite alternate}.hero-orbit{animation:orbitDrift 28s linear infinite}.hero-orbit.orbit-two{animation-direction:reverse;animation-duration:38s}
+@keyframes cardRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes glowPulse{from{opacity:.4;transform:scale(.92)}to{opacity:.9;transform:scale(1.08)}}
+@keyframes orbitDrift{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero-watch-picker{right:4%;width:56%;bottom:18px}.watch-picker-card{min-width:165px}.commerce-action-label{display:none}}
+@media(max-width:650px){
+ html{scroll-padding-top:74px}.site-header,.site-header.scrolled{height:68px;padding:0 14px;display:flex;gap:7px}.wordmark{font-size:19px}.menu-toggle{position:relative;inset:auto;order:3;margin:0}.commerce-actions{display:flex;gap:3px;margin-left:auto}.commerce-trigger{padding:7px 8px;gap:4px}.nav{top:68px;left:0;width:100%;padding:24px 22px 28px;gap:20px;border-radius:0 0 12px 12px}
+ .hero{height:100svh;min-height:850px;max-height:980px;overflow:hidden}.hero-image{opacity:.1}.hero-vignette{background:linear-gradient(180deg,rgba(5,14,10,.2),rgba(5,14,10,.5) 50%,#07100d 100%)}
+ .hero-copy{position:absolute;top:15%;left:7%;right:7%;z-index:3}.hero h1{font-size:clamp(62px,16vw,88px);line-height:.82;margin:26px 0 20px}.hero-sub{font-size:11px;line-height:1.8;max-width:250px}.hero-copy .circle-link{width:82px;height:82px;margin-top:20px;font-size:6px}
+ .hero-stage{top:auto;bottom:22%;left:50%;right:auto;transform:translateX(-50%);width:min(92vw,430px);height:37%;opacity:1}.hero-watch{width:76%;height:90%;object-fit:contain;transform:rotate(-8deg) translateY(8px) scale(.94)}.hero-orbit{opacity:.35}.stage-label{top:82%;font-size:7px}.hero-model-name{top:88%;font-size:20px}
+ .hero-watch-picker{left:0;right:0;bottom:12px;width:100%;padding:0 14px}.watch-picker-label{font-size:7px;margin:0 0 7px 2px}.watch-picker-track{gap:7px;padding-bottom:7px}.watch-picker-card{min-width:190px;padding:9px 11px}.watch-picker-card strong{font-size:14px}.hero-bottom,.hero-scroll-cue{display:none}
+ .brand-marquee{height:48px}.marquee-track{font-size:15px;gap:20px}.section-pad{padding-left:6%;padding-right:6%}.manifesto{padding:76px 6%}.manifesto-grid{grid-template-columns:1fr;gap:22px}.manifesto h2{font-size:clamp(49px,12vw,66px);margin-top:25px}.manifesto-note{margin:0;max-width:none;padding:22px}
+ .journey-heading{display:block}.journey-intro{max-width:100%;margin-top:18px}.journey-steps{grid-template-columns:1fr}.journey-step figure{height:auto;aspect-ratio:16/10}
+ .video-showcase{padding-inline:6%}.watch-film-grid{grid-template-columns:1fr;gap:28px}.catalog-transition{min-height:520px}.catalog-transition-copy{width:88%;left:6%;right:6%}
+ .collection{padding:74px 6% 82px}.section-heading{display:block}.section-heading h2{font-size:clamp(48px,12vw,64px)}.heading-note{margin-top:16px}.filters{width:100%;gap:12px;margin:32px 0 22px;overflow-x:auto;white-space:nowrap}.filter{flex:0 0 auto}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 11px}.product-card{padding:7px 7px 12px}.product-visual{aspect-ratio:.78/1}.product-meta{display:block;margin-top:12px}.product-meta h3{font-size:clamp(16px,4.5vw,22px);line-height:1.15}.product-meta>span{display:block;margin-top:8px}.product-meta p{font-size:6px;line-height:1.5}.product-actions{display:grid;gap:5px}.details-link,.add-cart-button{font-size:6px;padding:10px 0}.catalog-note{line-height:1.8;font-size:8px}
+ .craft{min-height:620px}.craft-content{padding:80px 6%}.craft h2{font-size:clamp(58px,14vw,76px)}.craft-text{max-width:100%}.statement{padding:78px 6%}.statement-layout{display:block}.statement h2{font-size:clamp(58px,14vw,76px)}.statement-side{max-width:none;margin:24px 0 0;padding:20px}.editorial-image{height:230px;margin-top:45px}.private{padding:75px 6% 85px}.private h2{font-size:clamp(56px,13vw,72px)}.footer{padding:28px 6%;gap:18px}.footer p{width:100%;order:3}
+ .product-dialog[open]{width:94vw;max-height:92svh;grid-template-columns:1fr}.dialog-image{height:210px;min-height:0}.dialog-copy{padding:26px 22px}.dialog-copy h2{font-size:34px}.dialog-film video{max-height:190px}
+}
+@media(max-width:380px){.commerce-trigger{padding:6px}.hero{min-height:830px}.hero-copy{top:14%}.hero-stage{bottom:23%;height:34%}.hero-watch-picker{bottom:9px;padding-inline:11px}.product-grid{gap:24px 8px}.product-meta h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hero-product-glow,.hero-orbit,.product-card{animation:none!important}.product-card{opacity:1;transform:none}}
