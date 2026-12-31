@@ -133,7 +133,7 @@ img,video{display:block;max-width:100%}
 .product-visual:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(232,204,154,.2),transparent 42%);opacity:0;transition:opacity .35s}
 .product-visual:hover:before{opacity:1}
 .product-visual:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.product-visual img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 17px rgba(0,0,0,.6));transition:transform .8s var(--ease),filter .5s}
+.product-visual img{position:relative;z-index:1;width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 18px 17px rgba(0,0,0,.6));transition:transform .8s var(--ease),filter .5s}
 .product-visual:hover img{transform:scale(1.045) rotate(-2deg);filter:drop-shadow(0 22px 25px rgba(0,0,0,.75))}
 .product-number{position:absolute;z-index:2;left:15px;top:15px;font-size:7px;letter-spacing:.15em;color:rgba(233,226,212,.6)}
 .product-category{position:absolute;z-index:2;right:14px;bottom:15px;font-size:7px;letter-spacing:.12em;color:rgba(233,226,212,.7)}
@@ -158,7 +158,7 @@ img,video{display:block;max-width:100%}
 .catalog-empty{grid-column:1/-1;padding:80px 20px;text-align:center;color:#aaa;font-size:13px;border:1px solid var(--line)}
 .catalog-note{margin:36px 0 0;max-width:850px;color:#777a73;font-size:9px;line-height:1.8}
 /* Scroll-pinned four-stage selection. The sticky panel remains in place for the full section height. */
-.journey{position:relative;height:420svh;background:radial-gradient(ellipse at 75% 35%,rgba(147,111,65,.12),transparent 44%),#0c0f0e}
+.journey{position:relative;height:360svh;background:radial-gradient(ellipse at 75% 35%,rgba(147,111,65,.12),transparent 44%),#0c0f0e}
 .journey-sticky{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
 .journey-inner{width:min(100%,var(--max));height:100%;margin:auto;padding:108px var(--gutter) 28px;display:flex;flex-direction:column}
 .journey-heading{display:grid;grid-template-columns:1fr .55fr;gap:10%;align-items:end;margin:40px 0 24px}
@@ -341,7 +341,7 @@ img,video{display:block;max-width:100%}
   .product-visual{aspect-ratio:.84/1;padding:3px}
   .favorite-toggle{width:30px;height:30px;font-size:19px}
   .product-card .favorite-toggle{top:8px;left:8px}
-  .journey{height:420svh}
+  .journey{height:360svh}
   .journey-sticky{min-height:0;height:100svh}
   .journey-inner{padding:94px 22px 22px}
   .journey-heading{grid-template-columns:1fr;gap:14px;margin:25px 0 8px}
