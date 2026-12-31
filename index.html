@@ -17,6 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./immersive.css" />
+  <link rel="stylesheet" href="./video-showcase.css" />
 
 </head>
 <body>
@@ -43,7 +45,7 @@
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero" id="home" data-theme="champagne">
       <div class="hero-image" role="img" aria-label="Reloj de lujo fotografiado en una atmósfera oscura"></div>
       <div class="hero-vignette"></div>
       <div class="hero-light" aria-hidden="true"></div>
@@ -51,7 +53,7 @@
         <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
         <div class="hero-product-glow"></div>
         <img class="hero-watch" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1100&q=90" alt="" fetchpriority="high" decoding="async">
-        <span class="stage-label">RELOJERÍA DE AUTOR</span>
+        <span class="stage-label" data-hero-theme-label>CHAMPAGNE / SIGNATURE</span>
       </div>
       <div class="hero-copy">
         <p class="eyebrow reveal">RELOJERÍA DE CARÁCTER</p>
@@ -132,7 +134,7 @@
       <div class="video-showcase-heading">
         <p class="eyebrow">THE ART OF TIME — RETRATOS EN MOVIMIENTO</p>
         <h2 id="watch-films-title">El tiempo,<br><em>en movimiento.</em></h2>
-        <p>Dos miradas cinematográficas al diseño, los acabados y la presencia de cada pieza.</p>
+        <p>Una mirada cinematográfica al diseño, los acabados y la presencia de una pieza excepcional.</p>
       </div>
       <div class="watch-film-grid">
         <figure class="watch-film">
@@ -140,18 +142,9 @@
             <video autoplay muted loop playsinline preload="metadata" aria-label="Presentación cinematográfica del primer reloj">
               <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-01.mp4" type="video/mp4">
             </video>
-            <span class="watch-film-index">PIEZA 01 — LOS DETALLES</span>
+            <span class="watch-film-index">THE ART OF TIME — FILM 01</span>
           </div>
           <figcaption><span>01 / OFICIO</span><strong>La precisión de los detalles.</strong></figcaption>
-        </figure>
-        <figure class="watch-film">
-          <div class="watch-film-frame">
-            <video autoplay muted loop playsinline preload="metadata" aria-label="Presentación cinematográfica del segundo reloj">
-              <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-02.mp4" type="video/mp4">
-            </video>
-            <span class="watch-film-index">PIEZA 02 — LA PRESENCIA</span>
-          </div>
-          <figcaption><span>02 / CARÁCTER</span><strong>Una presencia que permanece.</strong></figcaption>
         </figure>
       </div>
     </section>
@@ -178,7 +171,7 @@
         <button class="filter" data-filter="modern">CONTEMPORÁNEOS</button>
       </div>
       <div class="product-grid">
-        <article class="product-card" data-category="classic" data-name="The No. 01" data-price="Consultar precio">
+        <article class="product-card" data-category="classic" data-theme="champagne" data-name="The No. 01" data-price="Consultar precio">
           <button class="product-visual tilt" data-product="0" aria-label="Ver detalles de The No. 01"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=85" alt="Reloj clásico de acero sobre fondo neutro" loading="lazy" decoding="async"><span class="product-index">01 / 04</span><span class="product-open">↗</span></button>
           <button class="favorite-toggle" type="button" data-favorite="0" aria-label="Añadir The No. 01 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
           <div class="product-meta"><div><p>THE SIGNATURE SERIES</p><h3>The No. 01</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CLÁSICO</span></div>
@@ -187,7 +180,7 @@
             <button class="add-cart-button" type="button" data-add-to-cart="0">AÑADIR A BOLSA <span>＋</span></button>
           </div>
         </article>
-        <article class="product-card" data-category="modern" data-name="The No. 02" data-price="Consultar precio">
+        <article class="product-card" data-category="modern" data-theme="jade" data-name="The No. 02" data-price="Consultar precio">
           <button class="product-visual tilt" data-product="1" aria-label="Ver detalles de The No. 02"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1000&q=85" alt="Reloj contemporáneo de lujo" loading="lazy" decoding="async"><span class="product-index">02 / 04</span><span class="product-open">↗</span></button>
           <button class="favorite-toggle" type="button" data-favorite="1" aria-label="Añadir The No. 02 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
           <div class="product-meta"><div><p>THE MODERN SERIES</p><h3>The No. 02</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CONTEMPORÁNEO</span></div>
@@ -196,7 +189,7 @@
             <button class="add-cart-button" type="button" data-add-to-cart="1">AÑADIR A BOLSA <span>＋</span></button>
           </div>
         </article>
-        <article class="product-card" data-category="classic" data-name="The No. 03" data-price="Consultar precio">
+        <article class="product-card" data-category="classic" data-theme="bronze" data-name="The No. 03" data-price="Consultar precio">
           <button class="product-visual tilt" data-product="2" aria-label="Ver detalles de The No. 03"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1000&q=85" alt="Detalle de reloj con esfera oscura" loading="lazy" decoding="async"><span class="product-index">03 / 04</span><span class="product-open">↗</span></button>
           <button class="favorite-toggle" type="button" data-favorite="2" aria-label="Añadir The No. 03 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
           <div class="product-meta"><div><p>THE HERITAGE SERIES</p><h3>The No. 03</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CLÁSICO</span></div>
@@ -205,7 +198,7 @@
             <button class="add-cart-button" type="button" data-add-to-cart="2">AÑADIR A BOLSA <span>＋</span></button>
           </div>
         </article>
-        <article class="product-card" data-category="modern" data-name="The No. 04" data-price="Consultar precio">
+        <article class="product-card" data-category="modern" data-theme="midnight" data-name="The No. 04" data-price="Consultar precio">
           <button class="product-visual tilt" data-product="3" aria-label="Ver detalles de The No. 04"><img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=1000&q=85" alt="Reloj de diseño deportivo y elegante" loading="lazy" decoding="async"><span class="product-index">04 / 04</span><span class="product-open">↗</span></button>
           <button class="favorite-toggle" type="button" data-favorite="3" aria-label="Añadir The No. 04 a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
           <div class="product-meta"><div><p>THE AVANT-GARDE SERIES</p><h3>The No. 04</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span>CONTEMPORÁNEO</span></div>
@@ -240,7 +233,7 @@
       <p class="eyebrow reveal">SELECCIÓN PRIVADA</p>
       <h2 class="reveal">Una pieza<br><em>para tu historia.</em></h2>
       <p class="private-copy reveal">Permítenos ayudarte a encontrar el reloj que hable tu mismo lenguaje.</p>
-      <a class="private-cta reveal" href="https://wa.me/?text=Hola%2C%20quiero%20solicitar%20asesor%C3%ADa%20privada%20sobre%20la%20colecci%C3%B3n%20THE%20ART%20OF%20TIME." target="_blank" rel="noopener noreferrer"><span>SOLICITAR ASESORÍA PRIVADA</span><b>↗</b></a>
+      <a class="private-cta reveal" href="#collection"><span>EXPLORAR LA COLECCIÓN</span><b>↗</b></a>
     </section>
   </main>
 
@@ -252,11 +245,11 @@
   <dialog class="product-dialog" aria-labelledby="dialog-title">
     <button class="dialog-close" aria-label="Cerrar">×</button>
     <div class="dialog-image"><img id="dialog-image" alt=""></div>
-    <div class="dialog-copy"><p class="eyebrow">THE ART OF TIME — PRIVATE SELECTION</p><h2 id="dialog-title">The No. 01</h2><p class="dialog-description">Una pieza seleccionada por su diseño, carácter y presencia. Solicita información para conocer sus detalles y disponibilidad.</p><span class="dialog-price">PRECIO Y DISPONIBILIDAD BAJO CONSULTA</span><div class="dialog-commerce-actions">
+    <div class="dialog-copy"><p class="eyebrow">THE ART OF TIME — PRIVATE SELECTION</p><h2 id="dialog-title">The No. 01</h2><p class="dialog-description">Una pieza seleccionada por su diseño, carácter y presencia. Solicita información para conocer sus detalles y disponibilidad.</p><span class="dialog-price">PRECIO Y DISPONIBILIDAD BAJO CONSULTA</span><div class="dialog-film"><video id="dialog-film" muted loop playsinline preload="none" aria-label="Retrato cinematográfico de la pieza"><source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-02.mp4" type="video/mp4"></video></div><div class="dialog-commerce-actions">
       <button class="add-cart-button" id="dialog-add-cart" type="button" data-add-to-cart="0">AÑADIR A BOLSA <span>＋</span></button>
       <button class="favorite-toggle dialog-favorite-toggle" id="dialog-favorite" type="button" data-favorite="0" aria-label="Añadir a favoritos" aria-pressed="false"><span aria-hidden="true">♡</span></button>
     </div>
-    <a class="dialog-contact" id="dialog-contact" href="mailto:concierge@theartof.time">CONSULTAR ESTA PIEZA ↗</a></div>
+    <a class="dialog-contact" id="dialog-contact" href="#collection">SEGUIR EXPLORANDO ↗</a></div>
   </dialog>
   <dialog class="commerce-dialog" id="commerce-dialog" aria-labelledby="commerce-title">
     <div class="commerce-dialog-head">
