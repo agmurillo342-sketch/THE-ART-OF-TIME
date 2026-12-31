@@ -37,3 +37,13 @@
 }
 @media(max-width:380px){.commerce-trigger{padding:6px}.hero{min-height:830px}.hero-copy{top:14%}.hero-stage{bottom:23%;height:34%}.hero-watch-picker{bottom:9px;padding-inline:11px}.product-grid{gap:24px 8px}.product-meta h3{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.hero-product-glow,.hero-orbit,.product-card{animation:none!important}.product-card{opacity:1;transform:none}}
+
+/* Final selector readability correction */
+.watch-picker-card{align-items:center;min-height:58px}
+.watch-picker-card strong{white-space:normal;line-height:1.16;max-width:190px;overflow-wrap:anywhere}
+.watch-picker-card small{line-height:1.2}
+@media(max-width:650px){
+ .watch-picker-card{min-height:60px;min-width:190px;max-width:190px}
+ .watch-picker-card strong{max-width:145px;font-size:13px}
+ .hero-watch-picker{bottom:10px}
+}
