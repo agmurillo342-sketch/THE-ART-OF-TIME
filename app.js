@@ -105,7 +105,7 @@
     hero.dataset.theme = product.theme;
     hero.style.setProperty('--hero-accent', product.accent);
     hero.style.setProperty('--hero-glow', product.glow);
-    if (themeMeta) themeMeta.content = product.theme === 'blue' ? '#0a1118' : product.theme === 'jade' ? '#09110e' : product.theme === 'silver' ? '#101313' : '#090a0a';
+    if (themeMeta) themeMeta.content = product.theme === 'blue' ? '#0a1118' : product.theme === 'jade' ? '#09110e' : product.theme === 'silver' ? '#101313' : '#09090B';
     $$('[data-home-watch]').forEach(button => {
       const active = Number(button.dataset.homeWatch) === product.id;
       button.classList.toggle('is-active', active);
