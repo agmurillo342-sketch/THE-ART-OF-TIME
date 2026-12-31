@@ -294,3 +294,29 @@
  .hero-watch,.watch-picker-card,.watch-picker-card::after{transition:none!important}
  .hero-orbit,.hero-product-glow{animation:none!important}
 }
+
+/* Hard edge removal: crop the photographic canvas to the watch silhouette zone */
+.hero-stage{filter:none!important}
+.hero-watch{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  animation:none!important;
+  transform:none!important;
+  clip-path:ellipse(56% 43% at 50% 49%);
+  -webkit-mask-image:radial-gradient(ellipse 56% 43% at 50% 49%,#000 48%,rgba(0,0,0,.94) 66%,rgba(0,0,0,.48) 82%,transparent 100%);
+  mask-image:radial-gradient(ellipse 56% 43% at 50% 49%,#000 48%,rgba(0,0,0,.94) 66%,rgba(0,0,0,.48) 82%,transparent 100%);
+  mix-blend-mode:screen;
+  filter:brightness(.7) contrast(1.3) saturate(.7)!important;
+}
+.hero-stage::before{inset:18% 14% 16%;background:radial-gradient(ellipse,rgba(181,151,103,.17),rgba(61,86,67,.06) 45%,transparent 75%)}
+.hero-product-glow{inset:18% 14% 16%;background:radial-gradient(ellipse,rgba(181,151,103,.12),transparent 72%)}
+@media(max-width:760px){
+ .hero-stage{filter:none!important}
+ .hero-watch{
+   clip-path:ellipse(57% 42% at 50% 49%);
+   -webkit-mask-image:radial-gradient(ellipse 57% 42% at 50% 49%,#000 45%,rgba(0,0,0,.9) 64%,rgba(0,0,0,.35) 82%,transparent 100%);
+   mask-image:radial-gradient(ellipse 57% 42% at 50% 49%,#000 45%,rgba(0,0,0,.9) 64%,rgba(0,0,0,.35) 82%,transparent 100%);
+ }
+}
