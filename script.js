@@ -172,7 +172,7 @@
     cinematicVideos.forEach(video=>{if(video.dataset.inView==='true')video.play().catch(()=>{});});
   });
 
-  // Keep showcase films lightweight: load/play only while visible and motion is allowed.
+  // Both showcase films are requested to autoplay, muted and looped.
   const cinematicVideos=[...document.querySelectorAll('[data-cinematic-video]')];
   const filmToggles=[...document.querySelectorAll('[data-film-toggle]')];
   function syncFilmToggle(video){
@@ -198,19 +198,18 @@
     video.addEventListener('play',()=>syncFilmToggle(video));
     video.addEventListener('pause',()=>syncFilmToggle(video));
   });
-  if(reduceMotion||saveData){
-    cinematicVideos.forEach(video=>{video.removeAttribute('autoplay');video.preload='none';video.pause();syncFilmToggle(video);});
-  }else if('IntersectionObserver' in window){
-    const filmObserver=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        const video=entry.target;
-        video.dataset.inView=String(entry.isIntersecting);
-        if(entry.isIntersecting){
-          video.preload='auto';
-          if(video.dataset.userPaused!=='true')video.play().catch(()=>syncFilmToggle(video));
-        }else video.pause();
-      });
-    },{threshold:.2,rootMargin:'120px 0px'});
-    cinematicVideos.forEach(video=>filmObserver.observe(video));
-  }else cinematicVideos.forEach(video=>video.play().catch(()=>syncFilmToggle(video)));
+  cinematicVideos.forEach(video=>{
+    video.muted=true;
+    video.defaultMuted=true;
+    video.loop=true;
+    video.playsInline=true;
+    video.setAttribute('autoplay','');
+    video.setAttribute('muted','');
+    video.setAttribute('playsinline','');
+    video.preload='auto';
+    const startPlayback=()=>video.play().then(()=>syncFilmToggle(video)).catch(()=>syncFilmToggle(video));
+    video.addEventListener('canplay',startPlayback,{once:true});
+    video.addEventListener('loadeddata',startPlayback,{once:true});
+    startPlayback();
+  });
 })();
