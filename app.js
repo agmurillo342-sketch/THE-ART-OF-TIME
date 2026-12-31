@@ -170,10 +170,26 @@
       '</article>';
     }).join('');
     updateCounters();
+    bindCatalogActions();
     if (prefersHover && !reduceMotion) bindCardLight();
   }
 
-  $$('.filter').forEach(button => {
+  function bindCatalogActions() {
+    $('[data-product-open]', grid).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation();
+      openProduct(button.dataset.productOpen);
+    }));
+    $('[data-favorite]', grid).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation();
+      toggleFavorite(button.dataset.favorite);
+    }));
+    $('[data-add-to-cart]', grid).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation();
+      addToCart(button.dataset.addToCart);
+    }));
+  }
+
+  $('.filter').forEach(button => {
     button.addEventListener('click', () => {
       currentFilter = button.dataset.filter || 'all';
       $$('.filter').forEach(item => {
@@ -287,6 +303,14 @@
 
   // Product detail dialog
   const productDialog = $('#product-dialog');
+  $('[data-dialog-add]')?.addEventListener('click',event => {
+    event.stopPropagation();
+    addToCart($('[data-dialog-add]').dataset.addToCart);
+  });
+  $('[data-dialog-favorite]')?.addEventListener('click',event => {
+    event.stopPropagation();
+    toggleFavorite($('[data-dialog-favorite]').dataset.favorite);
+  });
   let productDialogOpener = null;
   let commerceDialogOpener = null;
   function openProduct(id) {
@@ -335,6 +359,61 @@
   const commerceTitle = $('#commerce-title');
   let commerceMode = 'cart';
 
+  $('[data-commerce-open]').forEach(button => button.addEventListener('click',event => {
+    event.stopPropagation();
+    commerceMode = button.dataset.commerceOpen === 'favorites' ? 'favorites' : 'cart';
+    renderCommerce();
+    if (!commerceDialog.open) {
+      commerceDialogOpener = button;
+      document.body.classList.add('dialog-open');
+      commerceDialog.showModal();
+    }
+  }));
+  $('[data-commerce-tab]').forEach(button => button.addEventListener('click',event => {
+    event.stopPropagation();
+    commerceMode = button.dataset.commerceTab === 'favorites' ? 'favorites' : 'cart';
+    renderCommerce();
+  }));
+  $('.commerce-close',commerceDialog)?.addEventListener('click',event => {
+    event.stopPropagation();
+    closeDialogWithMotion(commerceDialog);
+  });
+
+  function bindGeneratedCommerceActions() {
+    $('[data-quantity-step]',commerceItems).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation();
+      const id = String(button.dataset.itemId);
+      const next = (Number(cart[id]) || 0) + Number(button.dataset.quantityStep);
+      if (next < 1) delete cart[id]; else cart[id] = clamp(next,1,99);
+      persist(); updateCounters(); renderCommerce();
+    }));
+    $('[data-remove-item]',commerceItems).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation();
+      delete cart[String(button.dataset.removeItem)];
+      persist(); updateCounters(); renderCommerce(); showToast('Pieza retirada de tu bolsa.');
+    }));
+    $('[data-move-to-cart]',commerceItems).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation();
+      const id = String(button.dataset.moveToCart);
+      favorites.delete(id); cart[id] = Math.min(99,(Number(cart[id]) || 0)+1);
+      persist(); updateCounters(); renderCommerce(); showToast('Pieza añadida a tu bolsa.');
+    }));
+    $('[data-remove-favorite]',commerceItems).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation();
+      favorites.delete(String(button.dataset.removeFavorite));
+      persist(); updateCounters(); renderCommerce(); showToast('Pieza retirada de favoritos.');
+    }));
+    $('[data-copy-request]',commerceFoot).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation(); copyRequest();
+    }));
+    $('[data-commerce-close]',commerceItems).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation(); commerceDialog.close();
+    }));
+    $('[data-commerce-close]',commerceFoot).forEach(button => button.addEventListener('click',event => {
+      event.stopPropagation(); closeDialogWithMotion(commerceDialog);
+    }));
+  }
+
   function renderCommerce() {
     if (!commerceDialog || !commerceItems || !commerceFoot) return;
     const isCart = commerceMode === 'cart';
@@ -348,6 +427,7 @@
     if (!ids.length) {
       commerceItems.innerHTML = '<div class="commerce-empty"><div><strong>' + (isCart ? 'Tu bolsa está esperando.' : 'Todavía no guardas piezas.') + '</strong><p>' + (isCart ? 'Añade los relojes que te interesan y prepara una solicitud de información.' : 'Guarda las piezas que quieras revisar más adelante.') + '</p><a href="#collection" data-commerce-close>Explorar colección ' + icon('arrow-up-right') + '</a></div></div>';
       commerceFoot.innerHTML = '<p class="commerce-note">' + (isCart ? 'Tu bolsa organiza una solicitud de cotización; no se realiza ningún cobro.' : 'Tus favoritos quedan guardados en este navegador.') + '</p><button class="commerce-secondary" type="button" data-commerce-close>SEGUIR EXPLORANDO</button>';
+      bindGeneratedCommerceActions();
       return;
     }
     commerceItems.innerHTML = ids.map(id => {
@@ -363,6 +443,7 @@
     } else {
       commerceFoot.innerHTML = '<p class="commerce-note">Tus favoritos quedan guardados localmente en este navegador.</p><button class="commerce-secondary" type="button" data-commerce-close>SEGUIR EXPLORANDO</button>';
     }
+    bindGeneratedCommerceActions();
   }
 
   async function copyRequest() {
