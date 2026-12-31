@@ -363,7 +363,7 @@
     let progress = 0;
 
     if (mobile) {
-      progress = clamp((window.innerHeight - rect.top) / (rect.height + window.innerHeight), 0, 1);
+      progress = clamp((window.innerHeight - rect.top) / Math.max(1, rect.height), 0, 1);
     } else {
       const visiblePinHeight = journeyPin?.getBoundingClientRect().height || window.innerHeight;
       const distance = Math.max(1, rect.height - visiblePinHeight);
