@@ -110,3 +110,5 @@ body{overflow-x:clip}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+body.menu-open{overflow:hidden;touch-action:none}
