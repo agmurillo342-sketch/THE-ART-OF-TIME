@@ -1,4 +1,5 @@
 (() => {
+  'use strict';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const menuButton = document.querySelector('.menu-toggle');
@@ -7,137 +8,75 @@
   const progress = document.querySelector('.scroll-progress');
   const ambient = document.querySelector('.ambient-cursor');
   let scrollFrame = 0;
+  let previousFocus = null;
 
-  menuButton?.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  function setMenu(open) {
+    if (!menuButton || !nav) return;
     menuButton.setAttribute('aria-expanded', String(open));
-    nav?.classList.toggle('open', open);
+    menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    if (open) {
+      previousFocus = document.activeElement;
+      nav.querySelector('a')?.focus({preventScroll:true});
+    } else previousFocus?.focus?.({preventScroll:true});
+  }
+  menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') setMenu(false);
+    if (event.key === 'Tab' && menuButton?.getAttribute('aria-expanded') === 'true' && nav) {
+      const items = [...nav.querySelectorAll('a[href]')];
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-  }));
+  window.addEventListener('resize', () => { if (innerWidth > 900 && menuButton?.getAttribute('aria-expanded') === 'true') setMenu(false); }, {passive:true});
 
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      });
-    }, {threshold: 0.12, rootMargin: '0px 0px -45px 0px'});
-    revealItems.forEach((item, index) => {
-      if (item.closest('.hero-copy')) window.setTimeout(() => item.classList.add('visible'), 650 + index * 150);
-      else observer.observe(item);
-    });
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), {threshold:.12,rootMargin:'0px 0px -45px 0px'});
+    revealItems.forEach((item,index) => item.closest('.hero-copy') ? setTimeout(()=>item.classList.add('visible'),450+index*110) : observer.observe(item));
   } else revealItems.forEach(item => item.classList.add('visible'));
 
   const updateScroll = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? window.scrollY / max : 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const ratio = max > 0 ? scrollY / max : 0;
     if (progress) progress.style.width = (ratio * 100).toFixed(2) + '%';
-    header?.classList.toggle('scrolled', window.scrollY > 35);
+    header?.classList.toggle('scrolled', scrollY > 35);
     scrollFrame = 0;
   };
-  window.addEventListener('scroll', () => {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
-  }, {passive:true});
+  addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll)},{passive:true});
   updateScroll();
 
   if (finePointer && !reduceMotion && ambient) {
-    let lightFrame = 0;
-    window.addEventListener('pointermove', event => {
-      cancelAnimationFrame(lightFrame);
-      lightFrame = requestAnimationFrame(() => {
-        ambient.style.transform = `translate3d(${event.clientX - 220}px,${event.clientY - 220}px,0)`;
-        ambient.classList.add('active');
-      });
-    }, {passive:true});
-    document.documentElement.addEventListener('pointerleave', () => ambient.classList.remove('active'));
+    let lightFrame=0;
+    addEventListener('pointermove',event=>{cancelAnimationFrame(lightFrame);lightFrame=requestAnimationFrame(()=>{ambient.style.transform='translate3d('+(event.clientX-220)+'px,'+(event.clientY-220)+'px,0)';ambient.classList.add('active')})},{passive:true});
+    document.documentElement.addEventListener('pointerleave',()=>ambient.classList.remove('active'));
   }
-
-  document.querySelectorAll('.tilt').forEach(card => {
-    let frame = 0;
-    const reset = () => {
-      card.style.setProperty('--rx','0deg');
-      card.style.setProperty('--ry','0deg');
-      card.style.setProperty('--mx','50%');
-      card.style.setProperty('--my','50%');
-    };
-    card.addEventListener('pointermove', event => {
-      if (reduceMotion || event.pointerType !== 'mouse') return;
-      const rect = card.getBoundingClientRect();
-      const x = Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
-      const y = Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        card.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');
-        card.style.setProperty('--ry',((x-.5)*8).toFixed(2)+'deg');
-        card.style.setProperty('--mx',(x*100).toFixed(1)+'%');
-        card.style.setProperty('--my',(y*100).toFixed(1)+'%');
-      });
-    }, {passive:true});
-    card.addEventListener('pointerleave',reset);
-    card.addEventListener('blur',reset);
-  });
-
-  const hero = document.querySelector('.hero');
-  const heroImage = document.querySelector('.hero-image');
-  const heroWatch = document.querySelector('.hero-watch');
   if (finePointer && !reduceMotion) {
-    let heroFrame = 0;
-    hero?.addEventListener('pointermove', event => {
-      const rect = hero.getBoundingClientRect();
-      const x = (event.clientX-rect.left)/rect.width-.5;
-      const y = (event.clientY-rect.top)/rect.height-.5;
-      cancelAnimationFrame(heroFrame);
-      heroFrame = requestAnimationFrame(() => {
-        if (heroImage) heroImage.style.transform = `scale(1.05) translate3d(${-x*13}px,${-y*10}px,0)`;
-        if (heroWatch) heroWatch.style.translate = `${x*13}px ${y*10}px`;
-      });
-    }, {passive:true});
-    hero?.addEventListener('pointerleave', () => {
-      if (heroImage) heroImage.style.transform = '';
-      if (heroWatch) heroWatch.style.translate = '';
+    document.querySelectorAll('.tilt').forEach(card=>{
+      let frame=0;
+      const reset=()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')};
+      card.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;const r=card.getBoundingClientRect(),x=Math.max(0,Math.min(1,(event.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(event.clientY-r.top)/r.height));cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{card.style.setProperty('--rx',((.5-y)*5)+'deg');card.style.setProperty('--ry',((x-.5)*6)+'deg');card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%')})},{passive:true});
+      card.addEventListener('pointerleave',reset);card.addEventListener('blur',reset);
     });
+    const hero=document.querySelector('.hero'),heroImage=document.querySelector('.hero-image'),heroWatch=document.querySelector('.hero-watch');
+    let heroFrame=0;
+    hero?.addEventListener('pointermove',event=>{const r=hero.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;cancelAnimationFrame(heroFrame);heroFrame=requestAnimationFrame(()=>{if(heroImage)heroImage.style.transform='scale(1.04) translate3d('+(-x*10)+'px,'+(-y*8)+'px,0)';if(heroWatch)heroWatch.style.translate=(x*9)+'px '+(y*7)+'px'})},{passive:true});
+    hero?.addEventListener('pointerleave',()=>{if(heroImage)heroImage.style.transform='';if(heroWatch)heroWatch.style.translate=''});
   }
 
-  const filters = document.querySelectorAll('.filter');
-  const products = document.querySelectorAll('.product-card');
-  filters.forEach(button => button.addEventListener('click', () => {
-    filters.forEach(item => {
-      const selected = item === button;
-      item.classList.toggle('active',selected);
-      item.setAttribute('aria-pressed',String(selected));
-    });
-    const filter = button.dataset.filter;
-    products.forEach(product => {
-      const visible = filter === 'all' || product.dataset.category === filter;
-      product.classList.toggle('is-hidden',!visible);
-    });
-  }));
+  const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.product-card')];
+  filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});const type=button.dataset.filter;cards.forEach(card=>card.classList.toggle('is-hidden',type!=='all'&&card.dataset.category!==type))}));
 
-  const productData = [
-    {name:'The No. 01',image:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=85',alt:'Reloj clásico de acero'},
-    {name:'The No. 02',image:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1000&q=85',alt:'Reloj contemporáneo'},
-    {name:'The No. 03',image:'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1000&q=85',alt:'Reloj de esfera oscura'},
-    {name:'The No. 04',image:'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=1000&q=85',alt:'Reloj deportivo elegante'}
-  ];
-  const dialog = document.querySelector('.product-dialog');
-  const dialogTitle = document.querySelector('#dialog-title');
-  const dialogImage = document.querySelector('#dialog-image');
-  const dialogContact = document.querySelector('#dialog-contact');
-  document.querySelectorAll('[data-product]').forEach(button => button.addEventListener('click', () => {
-    const item = productData[Number(button.dataset.product)];
-    if(!item || !dialog) return;
-    dialogTitle.textContent = item.name;
-    dialogImage.src = item.image;
-    dialogImage.alt = item.alt;
-    dialogContact.href = `mailto:concierge@theartof.time?subject=${encodeURIComponent('Consulta sobre '+item.name)}`;
-    dialog.showModal();
-  }));
+  const productData=[...document.querySelectorAll('.product-card')].map(card=>({name:card.dataset.name||card.querySelector('h3')?.textContent?.trim(),image:card.querySelector('.product-visual img')?.currentSrc||card.querySelector('.product-visual img')?.src,alt:card.querySelector('.product-visual img')?.alt||'Reloj de la colección'}));
+  const dialog=document.querySelector('.product-dialog'),title=document.querySelector('#dialog-title'),image=document.querySelector('#dialog-image'),contact=document.querySelector('#dialog-contact');
+  document.querySelectorAll('[data-product]').forEach(trigger=>trigger.addEventListener('click',()=>{const item=productData[Number(trigger.dataset.product)];if(!item||!dialog)return;title.textContent=item.name;image.src=item.image;image.alt=item.alt;if(contact)contact.href='https://wa.me/?text='+encodeURIComponent('Hola, quiero información sobre '+item.name+' de THE ART OF TIME.');dialog.showModal()}));
   document.querySelector('.dialog-close')?.addEventListener('click',()=>dialog?.close());
-  dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog?.open)dialog.close();});
+  dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 })();
