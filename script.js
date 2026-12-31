@@ -148,8 +148,32 @@
   // Keep showcase films lightweight: load/play only while visible and motion is allowed.
   const cinematicVideos=[...document.querySelectorAll('[data-cinematic-video]')];
   const saveData=navigator.connection?.saveData===true;
+  const filmToggles=[...document.querySelectorAll('[data-film-toggle]')];
+  function syncFilmToggle(video){
+    const button=video.closest('.watch-film-frame')?.querySelector('[data-film-toggle]');
+    if(!button)return;
+    button.hidden=false;
+    button.textContent=video.paused?'REPRODUCIR':'PAUSAR';
+    button.setAttribute('aria-label',video.paused?'Reproducir vídeo':'Pausar vídeo');
+  }
+  filmToggles.forEach(button=>{
+    const video=button.closest('.watch-film-frame')?.querySelector('video');
+    if(!video)return;
+    button.addEventListener('click',()=>{
+      if(video.paused){
+        video.dataset.userPaused='false';
+        video.play().then(()=>syncFilmToggle(video)).catch(()=>syncFilmToggle(video));
+      }else{
+        video.dataset.userPaused='true';
+        video.pause();
+        syncFilmToggle(video);
+      }
+    });
+    video.addEventListener('play',()=>syncFilmToggle(video));
+    video.addEventListener('pause',()=>syncFilmToggle(video));
+  });
   if(reduceMotion||saveData){
-    cinematicVideos.forEach(video=>{video.removeAttribute('autoplay');video.preload='none';video.pause();});
+    cinematicVideos.forEach(video=>{video.removeAttribute('autoplay');video.preload='none';video.pause();syncFilmToggle(video);});
   }else if('IntersectionObserver' in window){
     const filmObserver=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
@@ -157,10 +181,10 @@
         video.dataset.inView=String(entry.isIntersecting);
         if(entry.isIntersecting){
           video.preload='auto';
-          video.play().catch(()=>{});
+          if(video.dataset.userPaused!=='true')video.play().catch(()=>syncFilmToggle(video));
         }else video.pause();
       });
     },{threshold:.2,rootMargin:'120px 0px'});
     cinematicVideos.forEach(video=>filmObserver.observe(video));
-  }else cinematicVideos.forEach(video=>video.play().catch(()=>{}));
+  }else cinematicVideos.forEach(video=>video.play().catch(()=>syncFilmToggle(video)));
 })();
