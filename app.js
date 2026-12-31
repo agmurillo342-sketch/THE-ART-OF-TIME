@@ -287,6 +287,8 @@
 
   // Product detail dialog
   const productDialog = $('#product-dialog');
+  let productDialogOpener = null;
+  let commerceDialogOpener = null;
   function openProduct(id) {
     const product = products[Number(id)];
     if (!product || !productDialog) return;
@@ -298,6 +300,8 @@
     $('[data-dialog-add]').dataset.addToCart = String(product.id);
     $('[data-dialog-favorite]').dataset.favorite = String(product.id);
     updateCounters();
+    productDialogOpener = document.activeElement;
+    document.body.classList.add('dialog-open');
     productDialog.showModal();
   }
   function closeDialogWithMotion(dialog) {
@@ -318,7 +322,11 @@
   $('[data-product-close]').forEach(button => button.addEventListener('click',() => closeDialogWithMotion(productDialog)));
   productDialog?.addEventListener('click',event => {if(event.target === productDialog)closeDialogWithMotion(productDialog);});
   productDialog?.addEventListener('cancel',event => {event.preventDefault();closeDialogWithMotion(productDialog);});
-  productDialog?.addEventListener('close',() => {$('[data-product-open]').forEach(button => button.blur());});
+  productDialog?.addEventListener('close',() => {
+    document.body.classList.remove('dialog-open');
+    productDialogOpener?.focus?.({preventScroll:true});
+    productDialogOpener = null;
+  });
 
   // Favorites and bag dialog
   const commerceDialog = $('#commerce-dialog');
@@ -380,7 +388,11 @@
     if (openCommerce) {
       commerceMode = openCommerce.dataset.commerceOpen === 'favorites' ? 'favorites' : 'cart';
       renderCommerce();
-      if (!commerceDialog.open) commerceDialog.showModal();
+      if (!commerceDialog.open) {
+        commerceDialogOpener = openCommerce;
+        document.body.classList.add('dialog-open');
+        commerceDialog.showModal();
+      }
       return;
     }
     const tab = target.closest('[data-commerce-tab]');
@@ -417,7 +429,11 @@
   });
   commerceDialog?.addEventListener('click',event => {if(event.target === commerceDialog)closeDialogWithMotion(commerceDialog);});
   commerceDialog?.addEventListener('cancel',event => {event.preventDefault();closeDialogWithMotion(commerceDialog);});
-  commerceDialog?.addEventListener('close',() => $('[data-commerce-open]').forEach(button => button.blur()));
+  commerceDialog?.addEventListener('close',() => {
+    document.body.classList.remove('dialog-open');
+    commerceDialogOpener?.focus?.({preventScroll:true});
+    commerceDialogOpener = null;
+  });
 
   // Navigation with focus return and a contained tab sequence on small screens.
   const menuButton = $('.menu-toggle');
