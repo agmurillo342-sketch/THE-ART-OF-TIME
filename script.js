@@ -79,17 +79,35 @@
   const hero=document.querySelector('.hero'),heroImage=document.querySelector('.hero-image'),heroWatch=document.querySelector('.hero-watch'),themeLabel=document.querySelector('[data-hero-theme-label]');
   const dialogFilm=document.querySelector('#dialog-film');
   const themeNames={champagne:'CHAMPAGNE / SIGNATURE',jade:'JADE / MODERN',bronze:'BRONZE / HERITAGE',midnight:'MIDNIGHT / AVANT-GARDE'};
-  function applyProductTheme(item){
+  function applyProductTheme(item,index){
     if(!hero||!item)return;
     hero.dataset.theme=item.theme;
+    document.documentElement.dataset.watchTheme=item.theme;
     if(heroImage)heroImage.style.backgroundImage='url("'+item.image+'")';
-    if(heroWatch){heroWatch.style.opacity='0';window.setTimeout(()=>{heroWatch.src=item.image;heroWatch.style.opacity='1'},180)}
+    if(heroWatch){
+      heroWatch.style.opacity='0';
+      window.setTimeout(()=>{heroWatch.src=item.image;heroWatch.style.opacity='1'},180);
+    }
     if(themeLabel)themeLabel.textContent=themeNames[item.theme]||'THE ART OF TIME';
+    document.querySelectorAll('[data-home-watch]').forEach(button=>{
+      const active=Number(button.dataset.homeWatch)===index;
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
   }
+  document.querySelectorAll('[data-home-watch]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const index=Number(button.dataset.homeWatch);
+      const item=productData[index];
+      if(item)applyProductTheme(item,index);
+    });
+  });
+  // The initial home selection and the rest of the page share one visual identity.
+  if(productData[0])applyProductTheme(productData[0],0);
   document.querySelectorAll('[data-product]').forEach(trigger=>trigger.addEventListener('click',()=>{
     const item=productData[Number(trigger.dataset.product)];
     if(!item||!dialog)return;
-    applyProductTheme(item);
+    applyProductTheme(item,Number(trigger.dataset.product));
     title.textContent=item.name;
     image.src=item.image;
     image.alt=item.alt;
