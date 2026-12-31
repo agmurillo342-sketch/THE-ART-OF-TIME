@@ -1,0 +1,27 @@
+/* Focused interaction pass — THE ART OF TIME */
+.hero-discover-cta{width:auto;height:auto;min-height:58px;display:inline-flex;flex-direction:row;justify-content:space-between;gap:34px;padding:0 23px;margin-top:32px;border-radius:2px;border:1px solid rgba(205,177,126,.72);background:linear-gradient(110deg,rgba(196,164,108,.16),rgba(196,164,108,.035));color:#f2eadb;font-size:8px;letter-spacing:.2em;position:relative;overflow:hidden}
+.hero-discover-cta:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.12) 48%,transparent 75%);transform:translateX(-120%);transition:transform .75s ease}
+.hero-discover-cta:hover:before{transform:translateX(120%)}.hero-discover-cta b{font-size:20px;transition:transform .35s ease}.hero-discover-cta:hover b{transform:translate(4px,4px)}.hero-copy{top:21%}
+.hero[data-theme="champagne"]{--hero-accent:#d5b77d;background:radial-gradient(ellipse at 76% 43%,rgba(168,137,89,.25),transparent 39%),linear-gradient(115deg,#080b09,#17140e)}
+.hero[data-theme="jade"]{--hero-accent:#9bc7a9;background:radial-gradient(ellipse at 76% 43%,rgba(46,139,103,.29),transparent 42%),radial-gradient(ellipse at 78% 85%,rgba(30,85,68,.2),transparent 42%),linear-gradient(115deg,#050d0b,#0b211a)}
+.hero[data-theme="bronze"]{--hero-accent:#d69a68;background:radial-gradient(ellipse at 76% 43%,rgba(174,91,48,.28),transparent 42%),linear-gradient(115deg,#100806,#24140e)}
+.hero[data-theme="midnight"]{--hero-accent:#9db8e7;background:radial-gradient(ellipse at 76% 43%,rgba(64,102,170,.3),transparent 42%),linear-gradient(115deg,#060912,#101a2d)}
+.hero[data-theme="champagne"] .hero-product-glow{background:radial-gradient(ellipse,rgba(211,177,119,.23),transparent 72%)}
+.hero[data-theme="jade"] .hero-product-glow{background:radial-gradient(ellipse,rgba(82,177,132,.24),transparent 72%)}
+.hero[data-theme="bronze"] .hero-product-glow{background:radial-gradient(ellipse,rgba(196,111,64,.24),transparent 72%)}
+.hero[data-theme="midnight"] .hero-product-glow{background:radial-gradient(ellipse,rgba(94,137,211,.26),transparent 72%)}
+.hero,.hero-light,.hero-product-glow,.hero-vignette{transition:background 1s ease,filter .8s ease}
+.hero-watch.is-swapping{opacity:0!important;transform:scale(.94) rotate(-2deg)!important;filter:blur(10px) brightness(1.5)!important}
+.hero-watch{transition:opacity .28s ease,transform .65s cubic-bezier(.2,.8,.2,1),filter .7s ease}
+.watch-picker-card.is-active{box-shadow:inset 0 -2px 0 var(--hero-accent);background:linear-gradient(180deg,rgba(255,255,255,.015),color-mix(in srgb,var(--hero-accent) 13%,transparent))}
+.store-toast{transform:translateY(16px) scale(.96);opacity:0;transition:opacity .28s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.store-toast.is-visible{transform:translateY(0) scale(1);opacity:1}
+.favorite-toggle,.add-cart-button,.commerce-trigger{transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.favorite-toggle.is-favorite{animation:favoritePop .42s cubic-bezier(.2,.9,.25,1.4)}
+.favorite-toggle.is-favorite span{display:inline-block;animation:heartBeat .5s ease}
+.add-cart-button.is-added{animation:cartPop .42s cubic-bezier(.2,.9,.25,1.4);border-color:var(--gold);background:rgba(195,163,107,.16)}
+.commerce-trigger.is-bumped .commerce-count{animation:countPop .42s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes favoritePop{50%{transform:scale(1.16)}}@keyframes heartBeat{35%{transform:scale(1.35)}}@keyframes cartPop{45%{transform:translateY(-3px) scale(1.035)}}@keyframes countPop{50%{transform:scale(1.45)}}
+.watch-film video{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero-copy{top:12%}.hero-discover-cta{min-height:48px;margin-top:17px;padding:0 16px;gap:22px;font-size:7px}.hero-stage{top:40%}}
+@media(prefers-reduced-motion:reduce){.hero-discover-cta:before{display:none}.hero-watch,.store-toast,.favorite-toggle,.add-cart-button{transition:none!important;animation:none!important}}
