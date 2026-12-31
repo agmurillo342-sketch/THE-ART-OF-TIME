@@ -605,3 +605,52 @@ body{
   .journey-step,.journey-step figure img,.catalog-transition-image,.journey-to-catalog{transition:none}
   .commerce-trigger,.add-cart-button,.favorite-toggle,.commerce-primary{transition:none}
 }
+
+
+/* Phase 2 — product-reactive identity system */
+.hero{
+  --hero-accent:#c9aa70;
+  --hero-glow:rgba(201,170,112,.25);
+  --hero-accent-rgb:201,170,112;
+  transition:background-color .8s ease;
+}
+.hero[data-theme="jade"]{--hero-accent:#79b39c;--hero-glow:rgba(92,163,135,.27);--hero-accent-rgb:121,179,156}
+.hero[data-theme="bronze"]{--hero-accent:#c8875f;--hero-glow:rgba(196,119,76,.27);--hero-accent-rgb:200,135,95}
+.hero[data-theme="midnight"]{--hero-accent:#9aaed1;--hero-glow:rgba(116,145,199,.28);--hero-accent-rgb:154,174,209}
+.hero .eyebrow,.hero h1 em{color:var(--hero-accent);transition:color .7s ease}
+.hero-light{
+  background:
+    radial-gradient(ellipse at 72% 47%,var(--hero-glow),transparent 34%),
+    radial-gradient(ellipse at 78% 62%,rgba(var(--hero-accent-rgb),.12),transparent 38%);
+  transition:background 1s ease;
+}
+.hero-product-glow{
+  background:radial-gradient(circle,var(--hero-glow),rgba(var(--hero-accent-rgb),.09) 42%,transparent 72%);
+  transition:background 1s ease;
+}
+.hero-watch{
+  filter:drop-shadow(0 38px 58px rgba(0,0,0,.78)) drop-shadow(0 0 34px var(--hero-glow));
+  transition:filter .9s ease,opacity .45s ease,transform .9s var(--ease);
+}
+.stage-label{color:var(--hero-accent);transition:color .7s ease}
+.hero-copy .circle-link{border-color:rgba(var(--hero-accent-rgb),.62);transition:border-color .7s,box-shadow .7s,background .7s}
+.hero-copy .circle-link:hover{box-shadow:0 0 40px var(--hero-glow)}
+.journey-step:not(.is-active){
+  opacity:.13;
+  filter:saturate(.22);
+  transform:translateY(12px) scale(.975);
+}
+.journey-step.is-active{
+  opacity:1;
+  filter:saturate(1);
+  transform:translateY(0) scale(1);
+}
+.journey-step.is-active figure{border-color:rgba(229,199,133,.48);box-shadow:0 25px 70px rgba(0,0,0,.4),0 0 34px rgba(197,163,107,.09)}
+.journey-step[aria-current="step"] .journey-step-top span{color:#f2d99f}
+@media(max-width:650px){
+  .journey-step:not(.is-active){opacity:.1;transform:translateY(8px) scale(.985)}
+  .journey-step.is-active{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero,.hero-light,.hero-product-glow,.hero-watch,.stage-label,.hero-copy .circle-link{transition:none!important}
+}
