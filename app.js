@@ -254,8 +254,11 @@
     });
     const dialogFavorite = $('[data-dialog-favorite]');
     if (dialogFavorite && dialogFavorite.dataset.favorite !== undefined) {
-      dialogFavorite.classList.toggle('is-favorite',favorites.has(String(dialogFavorite.dataset.favorite)));
-      dialogFavorite.setAttribute('aria-pressed',String(favorites.has(String(dialogFavorite.dataset.favorite))));
+      const dialogId = String(dialogFavorite.dataset.favorite);
+      const active = favorites.has(dialogId);
+      dialogFavorite.classList.toggle('is-favorite',active);
+      dialogFavorite.setAttribute('aria-pressed',String(active));
+      dialogFavorite.setAttribute('aria-label',active ? 'Quitar ' + (products[Number(dialogId)]?.name || 'pieza') + ' de favoritos' : 'Añadir ' + (products[Number(dialogId)]?.name || 'pieza') + ' a favoritos');
     }
   }
 
