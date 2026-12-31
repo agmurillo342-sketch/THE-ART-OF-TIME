@@ -6,6 +6,7 @@
   const prefersHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const icon = (name, extra = '') => '<svg class="icon ' + extra + '" aria-hidden="true" focusable="false"><use href="#icon-' + name + '"></use></svg>';
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   const products = [
@@ -121,7 +122,7 @@
       }, reduceMotion ? 0 : 170);
     }
     if (heroIndex) heroIndex.textContent = String(product.id + 1).padStart(2,'0') + ' / 16';
-    if (heroLabel) heroLabel.textContent = product.house;
+    if (heroLabel) heroLabel.textContent = 'THE SIGNATURE EDIT';
   }
 
   $$('[data-home-watch]').forEach(button => {
@@ -136,6 +137,7 @@
   const grid = $('#product-grid');
   const resultCount = $('[data-result-count]');
   const searchInput = $('#catalog-search');
+  const clearSearch = $('[data-clear-search]');
   let currentFilter = 'all';
 
   function renderCatalog() {
@@ -147,6 +149,7 @@
       return matchesCategory && (!query || haystack.includes(query));
     });
     if (resultCount) resultCount.textContent = String(shown.length).padStart(2,'0') + ' PIEZAS';
+    if (clearSearch) clearSearch.hidden = !query;
     if (!shown.length) {
       grid.innerHTML = '<div class="catalog-empty">No encontramos piezas con ese criterio. Prueba con otro nombre o categoría.</div>';
       return;
@@ -159,11 +162,11 @@
         '<button class="product-visual" type="button" data-product-open="' + product.id + '" aria-label="Ver detalles de ' + safeName + '">' +
           '<span class="product-number">' + String(product.id+1).padStart(2,'0') + ' / 16</span>' +
           '<img src="' + productImage(product) + '" alt="Ilustración conceptual de ' + safeName + '" loading="lazy" decoding="async">' +
-          '<span class="product-category">' + categoryNames[product.category] + '</span><span class="product-open" aria-hidden="true">↗</span>' +
+          '<span class="product-category">' + categoryNames[product.category] + '</span><span class="product-open" aria-hidden="true">' + icon('arrow-up-right') + '</span>' +
         '</button>' +
-        '<button class="favorite-toggle' + (favorite ? ' is-favorite' : '') + '" type="button" data-favorite="' + product.id + '" aria-label="' + (favorite ? 'Quitar ' + safeName + ' de favoritos' : 'Añadir ' + safeName + ' a favoritos') + '" aria-pressed="' + String(favorite) + '">♡</button>' +
+        '<button class="favorite-toggle' + (favorite ? ' is-favorite' : '') + '" type="button" data-favorite="' + product.id + '" aria-label="' + (favorite ? 'Quitar ' + safeName + ' de favoritos' : 'Añadir ' + safeName + ' a favoritos') + '" aria-pressed="' + String(favorite) + '">' + icon('heart') + '</button>' +
         '<div class="product-meta"><div class="product-meta-main"><p class="product-house">' + safeHouse + '</p><h3>' + safeName + '</h3><p class="product-price">PRECIO A CONSULTAR</p></div><span class="product-kind">' + product.kind + '</span></div>' +
-        '<div class="product-actions"><button class="details-link" type="button" data-product-open="' + product.id + '">VER DETALLES <span>↗</span></button><button class="add-cart-button" type="button" data-add-to-cart="' + product.id + '">AÑADIR A BOLSA <span>＋</span></button></div>' +
+        '<div class="product-actions"><button class="details-link" type="button" data-product-open="' + product.id + '" aria-label="Ver detalles de ' + safeName + '">VER DETALLES ' + icon('arrow-up-right') + '</button><button class="add-cart-button" type="button" data-add-to-cart="' + product.id + '" aria-label="Añadir ' + safeName + ' a la bolsa">AÑADIR A BOLSA ' + icon('plus') + '</button></div>' +
       '</article>';
     }).join('');
     updateCounters();
@@ -182,6 +185,12 @@
     });
   });
   searchInput?.addEventListener('input', renderCatalog);
+  clearSearch?.addEventListener('click', () => {
+    if (!searchInput) return;
+    searchInput.value = '';
+    renderCatalog();
+    searchInput.focus();
+  });
 
   function bindCardLight() {
     $$('.product-visual').forEach(card => {
@@ -245,8 +254,11 @@
     });
     const dialogFavorite = $('[data-dialog-favorite]');
     if (dialogFavorite && dialogFavorite.dataset.favorite !== undefined) {
-      dialogFavorite.classList.toggle('is-favorite',favorites.has(String(dialogFavorite.dataset.favorite)));
-      dialogFavorite.setAttribute('aria-pressed',String(favorites.has(String(dialogFavorite.dataset.favorite))));
+      const dialogId = String(dialogFavorite.dataset.favorite);
+      const active = favorites.has(dialogId);
+      dialogFavorite.classList.toggle('is-favorite',active);
+      dialogFavorite.setAttribute('aria-pressed',String(active));
+      dialogFavorite.setAttribute('aria-label',active ? 'Quitar ' + (products[Number(dialogId)]?.name || 'pieza') + ' de favoritos' : 'Añadir ' + (products[Number(dialogId)]?.name || 'pieza') + ' a favoritos');
     }
   }
 
@@ -275,6 +287,8 @@
 
   // Product detail dialog
   const productDialog = $('#product-dialog');
+  let productDialogOpener = null;
+  let commerceDialogOpener = null;
   function openProduct(id) {
     const product = products[Number(id)];
     if (!product || !productDialog) return;
@@ -286,11 +300,33 @@
     $('[data-dialog-add]').dataset.addToCart = String(product.id);
     $('[data-dialog-favorite]').dataset.favorite = String(product.id);
     updateCounters();
+    productDialogOpener = document.activeElement;
+    document.body.classList.add('dialog-open');
     productDialog.showModal();
   }
-  $$('[data-product-close]').forEach(button => button.addEventListener('click',() => productDialog?.close()));
-  productDialog?.addEventListener('click',event => {if(event.target === productDialog)productDialog.close();});
-  productDialog?.addEventListener('close',() => {$$('[data-product-open]').forEach(button => button.blur());});
+  function closeDialogWithMotion(dialog) {
+    if (!dialog?.open || dialog.dataset.closing === 'true') return;
+    dialog.dataset.closing = 'true';
+    if (reduceMotion) {
+      dialog.close();
+      delete dialog.dataset.closing;
+      return;
+    }
+    dialog.classList.add('is-closing');
+    window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+      dialog.classList.remove('is-closing');
+      delete dialog.dataset.closing;
+    }, 220);
+  }
+  $('[data-product-close]').forEach(button => button.addEventListener('click',() => closeDialogWithMotion(productDialog)));
+  productDialog?.addEventListener('click',event => {if(event.target === productDialog)closeDialogWithMotion(productDialog);});
+  productDialog?.addEventListener('cancel',event => {event.preventDefault();closeDialogWithMotion(productDialog);});
+  productDialog?.addEventListener('close',() => {
+    document.body.classList.remove('dialog-open');
+    productDialogOpener?.focus?.({preventScroll:true});
+    productDialogOpener = null;
+  });
 
   // Favorites and bag dialog
   const commerceDialog = $('#commerce-dialog');
@@ -310,7 +346,7 @@
     });
     const ids = isCart ? Object.keys(cart).filter(id => products[Number(id)] && cart[id] > 0) : [...favorites].filter(id => products[Number(id)]);
     if (!ids.length) {
-      commerceItems.innerHTML = '<div class="commerce-empty"><div><strong>' + (isCart ? 'Tu bolsa está esperando.' : 'Todavía no guardas piezas.') + '</strong><p>' + (isCart ? 'Añade los relojes que te interesan y prepara una solicitud de información.' : 'Guarda las piezas que quieras revisar más adelante.') + '</p><a href="#collection" data-commerce-close>Explorar colección ↗</a></div></div>';
+      commerceItems.innerHTML = '<div class="commerce-empty"><div><strong>' + (isCart ? 'Tu bolsa está esperando.' : 'Todavía no guardas piezas.') + '</strong><p>' + (isCart ? 'Añade los relojes que te interesan y prepara una solicitud de información.' : 'Guarda las piezas que quieras revisar más adelante.') + '</p><a href="#collection" data-commerce-close>Explorar colección ' + icon('arrow-up-right') + '</a></div></div>';
       commerceFoot.innerHTML = '<p class="commerce-note">' + (isCart ? 'Tu bolsa organiza una solicitud de cotización; no se realiza ningún cobro.' : 'Tus favoritos quedan guardados en este navegador.') + '</p><button class="commerce-secondary" type="button" data-commerce-close>SEGUIR EXPLORANDO</button>';
       return;
     }
@@ -318,8 +354,8 @@
       const product = products[Number(id)];
       const quantity = Number(cart[id]) || 1;
       const controls = isCart
-        ? '<div class="commerce-item-controls"><div class="quantity-control"><button type="button" data-quantity-step="-1" data-item-id="' + id + '" aria-label="Disminuir cantidad">−</button><span>' + quantity + '</span><button type="button" data-quantity-step="1" data-item-id="' + id + '" aria-label="Aumentar cantidad">＋</button></div><button class="commerce-remove" type="button" data-remove-item="' + id + '">Quitar</button></div>'
-        : '<div class="commerce-item-controls"><button class="commerce-move" type="button" data-move-to-cart="' + id + '">Añadir a bolsa</button><button class="commerce-remove" type="button" data-remove-favorite="' + id + '">Quitar</button></div>';
+        ? '<div class="commerce-item-controls"><div class="quantity-control"><button type="button" data-quantity-step="-1" data-item-id="' + id + '" aria-label="Disminuir cantidad">' + icon('minus') + '</button><span>' + quantity + '</span><button type="button" data-quantity-step="1" data-item-id="' + id + '" aria-label="Aumentar cantidad">' + icon('plus') + '</button></div><button class="commerce-remove" type="button" data-remove-item="' + id + '">Quitar</button></div>'
+        : '<div class="commerce-item-controls"><button class="commerce-move" type="button" data-move-to-cart="' + id + '">Añadir a bolsa ' + icon('arrow-up-right') + '</button><button class="commerce-remove" type="button" data-remove-favorite="' + id + '">Quitar</button></div>';
       return '<article class="commerce-item"><img src="' + productImage(product) + '" alt="Ilustración conceptual de ' + escapeHtml(product.name) + '"><div><h3>' + escapeHtml(product.name) + '</h3><p>' + escapeHtml(product.house) + '</p>' + controls + '</div><span class="commerce-item-price">PRECIO<br>A CONSULTAR</span></article>';
     }).join('');
     if (isCart) {
@@ -352,7 +388,11 @@
     if (openCommerce) {
       commerceMode = openCommerce.dataset.commerceOpen === 'favorites' ? 'favorites' : 'cart';
       renderCommerce();
-      if (!commerceDialog.open) commerceDialog.showModal();
+      if (!commerceDialog.open) {
+        commerceDialogOpener = openCommerce;
+        document.body.classList.add('dialog-open');
+        commerceDialog.showModal();
+      }
       return;
     }
     const tab = target.closest('[data-commerce-tab]');
@@ -381,10 +421,19 @@
     const removeFavorite = target.closest('[data-remove-favorite]');
     if (removeFavorite) { favorites.delete(String(removeFavorite.dataset.removeFavorite)); persist(); updateCounters(); renderCommerce(); return; }
     if (target.closest('[data-copy-request]')) { copyRequest(); return; }
-    if (target.closest('[data-commerce-close]')) commerceDialog?.close();
+    if (target.closest('[data-commerce-close]')) {
+      const closeTarget = target.closest('[data-commerce-close]');
+      if (closeTarget?.tagName === 'A') commerceDialog?.close();
+      else closeDialogWithMotion(commerceDialog);
+    }
   });
-  commerceDialog?.addEventListener('click',event => {if(event.target === commerceDialog)commerceDialog.close();});
-  commerceDialog?.addEventListener('close',() => $$('[data-commerce-open]').forEach(button => button.blur()));
+  commerceDialog?.addEventListener('click',event => {if(event.target === commerceDialog)closeDialogWithMotion(commerceDialog);});
+  commerceDialog?.addEventListener('cancel',event => {event.preventDefault();closeDialogWithMotion(commerceDialog);});
+  commerceDialog?.addEventListener('close',() => {
+    document.body.classList.remove('dialog-open');
+    commerceDialogOpener?.focus?.({preventScroll:true});
+    commerceDialogOpener = null;
+  });
 
   // Navigation with focus return and a contained tab sequence on small screens.
   const menuButton = $('.menu-toggle');
@@ -452,7 +501,7 @@
         if (active) step.setAttribute('aria-current','step'); else step.removeAttribute('aria-current');
       });
       if (journeyCount) journeyCount.textContent = String(stage+1).padStart(2,'0') + ' / 04';
-      if (journeyVisualIndex) journeyVisualIndex.textContent = String(stage+1).padStart(2,'0') + ' — ' + ['CURADURÍA','INFORMACIÓN','CONFIRMACIÓN','ENTREGA'][stage];
+      if (journeyVisualIndex) journeyVisualIndex.textContent = ['CURADURÍA','INFORMACIÓN','CONFIRMACIÓN','ENTREGA'][stage];
     }
     const complete = progress >= .985;
     journeyComplete?.classList.toggle('is-visible',complete);
@@ -480,7 +529,7 @@
     const button = video.closest('.film-frame')?.querySelector('[data-film-toggle]');
     if (!button) return;
     const playing = !video.paused && !video.ended;
-    button.innerHTML = playing ? '<span>Ⅱ</span> PAUSAR' : '<span>▶</span> REPRODUCIR';
+    button.innerHTML = (playing ? icon('pause') : icon('play')) + '<span class="film-toggle-label">' + (playing ? 'PAUSAR' : 'REPRODUCIR') + '</span>';
     button.setAttribute('aria-label',playing ? 'Pausar película' : 'Reproducir película');
   }
   videos.forEach(video => {
@@ -519,7 +568,7 @@
     scrollFrame = 0;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? window.scrollY / max : 0;
-    if (progressBar) progressBar.style.width = (progress*100).toFixed(2) + '%';
+    if (progressBar) progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
     header?.classList.toggle('scrolled',window.scrollY > 40);
   }
   window.addEventListener('scroll',() => {if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);},{passive:true});
@@ -528,4 +577,38 @@
   $('[data-current-year]').textContent = String(new Date().getFullYear());
   renderCatalog();
   updateCounters();
+
+  // One-time editorial reveals; content remains visible when motion is reduced or JS is unavailable.
+  const revealSelectors = ['.collection-heading', '.catalog-toolbar', '.catalog-status', '.product-card', '.journey-heading', '.journey-visual', '.journey-steps', '.films-heading', '.film-card', '.philosophy-content h2', '.philosophy-bottom', '.private h2', '.private-copy', '.private-actions'];
+  const revealTargets = revealSelectors.flatMap(selector => $(selector));
+  if ('IntersectionObserver' in window && !reduceMotion && revealTargets.length) {
+    const revealed = new WeakSet();
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting || revealed.has(entry.target)) return;
+      revealed.add(entry.target);
+      entry.target.classList.add('is-revealed');
+      revealObserver.unobserve(entry.target);
+    }), {threshold:.12,rootMargin:'0px 0px -35px 0px'});
+    revealTargets.forEach((element,index) => {
+      element.setAttribute('data-reveal','');
+      if (element.classList.contains('product-card')) element.style.setProperty('--reveal-order',String(index % 4));
+      revealObserver.observe(element);
+    });
+    document.documentElement.classList.add('has-reveal');
+  } else revealTargets.forEach(element => element.classList.add('is-revealed'));
+
+  // Highlight the section currently occupying the reading frame.
+  const navLinks = $('.nav a[href^="#"]');
+  const navTargets = navLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && navTargets.length) {
+    const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(link => {
+        const active = link.getAttribute('href') === '#' + entry.target.id;
+        if (active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }), {rootMargin:'-25% 0px -60% 0px',threshold:0});
+    navTargets.forEach(section => navObserver.observe(section));
+  }
 })();

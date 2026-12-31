@@ -16,10 +16,26 @@
   <title>THE ART OF TIME — Time is your legacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.2 8.8c0 5.1-8.2 10-8.2 10s-8.2-4.9-8.2-10A4.3 4.3 0 0 1 12 6.6a4.3 4.3 0 0 1 8.2 2.2Z"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8.5h14l1 12H4l1-12Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.3 4.3"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="icon-arrow-down-right" viewBox="0 0 24 24"><path d="M7 7 17 17M8 17h9V8"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2.8 14.1 9l6.1 3-6.1 2.1L12 20.2l-2.1-6.1L3.8 12l6.1-3L12 2.8Z"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header" id="site-header">
@@ -34,14 +50,14 @@
       <a href="#journey">La selección</a>
       <a href="#films">En movimiento</a>
       <a href="#philosophy">Filosofía</a>
-      <a class="nav-concierge" href="#contact">Atención privada <span>↗</span></a>
+      <a class="nav-concierge" href="#contact">Atención privada <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
     </nav>
     <div class="commerce-actions" aria-label="Tu selección">
       <button class="commerce-trigger" type="button" data-commerce-open="favorites" aria-label="Abrir favoritos">
-        <span aria-hidden="true">♡</span><small>Favoritos</small><b data-favorite-count>0</b>
+        <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg><small>Favoritos</small><b data-favorite-count>0</b>
       </button>
       <button class="commerce-trigger" type="button" data-commerce-open="cart" aria-label="Abrir bolsa de cotización">
-        <span aria-hidden="true">▱</span><small>Bolsa</small><b data-cart-count>0</b>
+        <svg class="icon" aria-hidden="true"><use href="#icon-bag"></use></svg><small>Bolsa</small><b data-cart-count>0</b>
       </button>
     </div>
   </header>
@@ -55,11 +71,11 @@
 
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> RELOJERÍA · DISEÑO · CARÁCTER</p>
-        <h1>THE ART<br><em>OF TIME.</em></h1>
+        <h1 aria-label="THE ART OF TIME.">THE ART<br><em>OF TIME.</em></h1>
         <p class="hero-sub">Hay piezas que marcan las horas.<br>Otras expresan quién eres.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#collection">Explorar colección <span>↘</span></a>
-          <a class="quiet-link" href="#philosophy">Nuestra visión <span>↗</span></a>
+          <a class="button button-light" href="#collection">Explorar colección <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down-right"></use></svg></a>
+          <a class="quiet-link" href="#philosophy">Nuestra visión <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
         </div>
       </div>
 
@@ -84,15 +100,15 @@
           <button type="button" class="hero-swatch" data-home-watch="14" aria-label="Mostrar Hublot Big Bang Unico" aria-pressed="false"><i></i></button>
           <span class="selector-note">CAMBIA LA PIEZA · CAMBIA LA ATMÓSFERA</span>
         </div>
-        <a href="#collection" class="scroll-cue">DESLIZA PARA DESCUBRIR <span>↓</span></a>
+        <a href="#collection" class="scroll-cue">DESLIZA PARA DESCUBRIR <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
       </div>
       <span class="hero-coordinate" aria-hidden="true">A STUDY IN TIME / VOL. 01</span>
     </section>
 
     <div class="brand-marquee" aria-label="Precision, presence, permanence">
       <div class="marquee-track">
-        <span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i>
-        <span>PRECISION</span><i>✳</i><span>PRESENCE</span><i>✳</i><span>PERMANENCE</span><i>✳</i>
+        <span>PRECISION</span><svg class="icon marquee-spark" aria-hidden="true"><use href="#icon-spark"></use></svg><span>PRESENCE</span><svg class="icon marquee-spark" aria-hidden="true"><use href="#icon-spark"></use></svg><span>PERMANENCE</span><svg class="icon marquee-spark" aria-hidden="true"><use href="#icon-spark"></use></svg>
+        <span>PRECISION</span><svg class="icon marquee-spark" aria-hidden="true"><use href="#icon-spark"></use></svg><span>PRESENCE</span><svg class="icon marquee-spark" aria-hidden="true"><use href="#icon-spark"></use></svg><span>PERMANENCE</span><svg class="icon marquee-spark" aria-hidden="true"><use href="#icon-spark"></use></svg>
       </div>
     </div>
 
@@ -101,7 +117,7 @@
       <div class="collection-heading">
         <div>
           <p class="eyebrow">SELECCIÓN CURADA</p>
-          <h2>El tiempo toma<br><em>muchas formas.</em></h2>
+          <h2 aria-label="El tiempo toma muchas formas.">El tiempo toma<br><em>muchas formas.</em></h2>
         </div>
         <p class="collection-intro">Una selección de referencias reconocibles por su lenguaje de diseño. Explora cada pieza, guarda tus favoritas y reúne las que deseas consultar.</p>
       </div>
@@ -114,14 +130,16 @@
           <button class="filter" type="button" data-filter="classic" aria-pressed="false">CLÁSICOS</button>
           <button class="filter" type="button" data-filter="sport" aria-pressed="false">SPORT / GMT</button>
         </div>
-        <label class="catalog-search">
-          <span aria-hidden="true">⌕</span>
+        <div class="catalog-search">
+          <label class="sr-only" for="catalog-search">Buscar un reloj</label>
+          <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
           <input type="search" id="catalog-search" placeholder="Buscar una pieza" autocomplete="off" aria-label="Buscar un reloj">
-        </label>
+          <button class="search-clear" type="button" data-clear-search aria-label="Limpiar búsqueda" hidden><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg></button>
+        </div>
       </div>
       <div class="catalog-status"><span data-result-count>16 PIEZAS</span><span>PRECIO Y DISPONIBILIDAD BAJO CONSULTA</span></div>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
-      <div class="catalog-note">Las ilustraciones son representaciones conceptuales creadas para esta experiencia. No son fotografías oficiales y no confirman autenticidad, inventario, estado ni disponibilidad de las referencias. Los detalles se verifican antes de cualquier operación.</div>
+      <div class="catalog-legal" role="note" aria-label="Aviso legal"><span class="catalog-legal-label">AVISO LEGAL</span><p class="catalog-note">Las ilustraciones son representaciones conceptuales creadas para esta experiencia. No son fotografías oficiales y no confirman autenticidad, inventario, estado ni disponibilidad de las referencias. Los detalles se verifican antes de cualquier operación.</p><span class="catalog-legal-price">PRECIO Y DISPONIBILIDAD BAJO CONSULTA</span></div>
     </section>
 
     <section class="journey" id="journey" aria-labelledby="journey-title">
@@ -129,14 +147,14 @@
         <div class="journey-inner">
           <div class="section-kicker"><span>02 — THE EXPERIENCE</span><span>DEL PRIMER DETALLE A TU MUÑECA</span></div>
           <div class="journey-heading">
-            <div><p class="eyebrow">UNA ELECCIÓN CON INTENCIÓN</p><h2 id="journey-title">Cada pieza<br>tiene <em>su momento.</em></h2></div>
+            <div><p class="eyebrow">UNA ELECCIÓN CON INTENCIÓN</p><h2 id="journey-title" aria-label="Cada pieza tiene su momento.">Cada pieza<br>tiene <em>su momento.</em></h2></div>
             <p>Elegir un reloj es más que comparar modelos. Es descubrir qué representa, conocer sus detalles y tomar una decisión con información clara.</p>
           </div>
           <div class="journey-main">
             <div class="journey-visual">
               <div class="journey-visual-glow" aria-hidden="true"></div>
               <img data-journey-watch alt="Ilustración conceptual de una pieza de relojería" loading="lazy" decoding="async">
-              <span class="journey-visual-index" data-journey-visual-index>01 — CURADURÍA</span>
+              <span class="journey-visual-index" data-journey-visual-index>CURADURÍA</span>
             </div>
             <div class="journey-steps">
               <div class="journey-track"><span data-journey-progress></span></div>
@@ -152,10 +170,10 @@
               <article class="journey-step" data-journey-step="3">
                 <span class="step-number">04</span><p class="step-kicker">ENTREGA</p><h3>Tu momento.</h3><p>Coordinamos los siguientes pasos para que recibas la pieza con la información acordada.</p>
               </article>
-              <div class="journey-bottom"><span data-journey-count>01 / 04</span><span>EL DETALLE HACE LA DIFERENCIA</span></div>
+              <div class="journey-bottom"><span data-journey-count>01 / 04</span><span>EL DETALLE HACE LA DIFERENCIA</span><a class="journey-footer-link" href="#films">EN MOVIMIENTO <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down-right"></use></svg></a></div>
             </div>
           </div>
-          <div class="journey-complete" data-journey-complete aria-hidden="true"><span>THE ART OF TIME</span><a href="#films">Descubre la pieza en movimiento ↘</a></div>
+          <div class="journey-complete" data-journey-complete aria-hidden="true"><span>THE ART OF TIME</span><a href="#films">Descubre la pieza en movimiento <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down-right"></use></svg></a></div>
         </div>
       </div>
     </section>
@@ -163,7 +181,7 @@
     <section class="films section-pad" id="films">
       <div class="section-kicker"><span>03 — IN MOTION</span><span>FORMAS, LUZ Y MOVIMIENTO</span></div>
       <div class="films-heading">
-        <h2>El diseño no<br>se queda <em>quieto.</em></h2>
+        <h2 aria-label="El diseño no se queda quieto.">El diseño no<br>se queda <em>quieto.</em></h2>
         <p>Una mirada cercana a los acabados, las proporciones y la presencia de la relojería.</p>
       </div>
       <div class="film-grid">
@@ -173,7 +191,7 @@
               <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-01.mp4" type="video/mp4">
             </video>
             <span class="film-index">FILM 01 / THE DETAILS</span>
-            <button class="film-toggle" type="button" data-film-toggle aria-label="Reproducir primera película"><span>▶</span> REPRODUCIR</button>
+            <button class="film-toggle" type="button" data-film-toggle aria-label="Reproducir primera película"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span class="film-toggle-label">REPRODUCIR</span></button>
           </div>
           <figcaption><span>01 / PRECISIÓN</span><strong>El lenguaje de los detalles.</strong></figcaption>
         </figure>
@@ -183,7 +201,7 @@
               <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-02.mp4" type="video/mp4">
             </video>
             <span class="film-index">FILM 02 / THE PRESENCE</span>
-            <button class="film-toggle" type="button" data-film-toggle aria-label="Reproducir segunda película"><span>▶</span> REPRODUCIR</button>
+            <button class="film-toggle" type="button" data-film-toggle aria-label="Reproducir segunda película"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span class="film-toggle-label">REPRODUCIR</span></button>
           </div>
           <figcaption><span>02 / PRESENCIA</span><strong>Una pieza, otra perspectiva.</strong></figcaption>
         </figure>
@@ -194,7 +212,7 @@
       <div class="philosophy-backdrop" aria-hidden="true"></div>
       <div class="philosophy-content section-pad">
         <p class="eyebrow">04 — THE ART OF TIME</p>
-        <h2>No se trata<br>de contar horas.<br><em>Se trata de lo<br>que haces con ellas.</em></h2>
+        <h2 aria-label="No se trata de contar horas. Se trata de lo que haces con ellas.">No se trata<br>de contar horas.<br><em>Se trata de lo<br>que haces con ellas.</em></h2>
         <div class="philosophy-bottom"><p>Creemos en los objetos que tienen presencia sin exigir atención. En el diseño que resiste las tendencias y en las decisiones que se sienten propias.</p><span>TIME IS YOUR LEGACY.</span></div>
       </div>
       <span class="philosophy-coordinate" aria-hidden="true">A STUDY IN FORM / 001</span>
@@ -204,24 +222,26 @@
       <div class="private-orbit" aria-hidden="true"></div>
       <div class="section-kicker"><span>05 — PRIVATE SELECTION</span><span>THE NEXT CHAPTER IS YOURS</span></div>
       <p class="eyebrow">TU SIGUIENTE PIEZA</p>
-      <h2>Encuentra la que<br><em>habla tu lenguaje.</em></h2>
+      <h2 aria-label="Encuentra la que habla tu lenguaje.">Encuentra la que<br><em>habla tu lenguaje.</em></h2>
       <p class="private-copy">Guarda tus favoritas, reúne tu selección y prepara una solicitud de información. Cada detalle debe estar claro antes de decidir.</p>
       <div class="private-actions">
-        <a class="button button-light" href="#collection">Volver a la colección <span>↗</span></a>
-        <button class="text-button" type="button" data-commerce-open="cart">Ver mi selección <span>↗</span></button>
+        <button class="button button-light" type="button" data-commerce-open="cart">Ver mi selección <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></button>
+        <a class="text-button" href="#collection">Volver a la colección <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="wordmark footer-wordmark" href="#home"><span>THE ART</span><small>OF TIME</small></a>
-    <p>TIME IS YOUR LEGACY.</p>
+    <div class="footer-brand">
+      <a class="wordmark footer-wordmark" href="#home" aria-label="THE ART OF TIME, volver al inicio"><span>THE ART</span><small>OF TIME</small></a>
+      <p>TIME IS YOUR LEGACY.</p>
+    </div>
     <span>© <span data-current-year>2027</span> THE ART OF TIME</span>
-    <a href="#home">VOLVER ARRIBA ↑</a>
+    <a href="#home">VOLVER ARRIBA <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
   </footer>
 
   <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
-    <button class="dialog-close" type="button" data-product-close aria-label="Cerrar detalle">×</button>
+    <button class="dialog-close" type="button" data-product-close aria-label="Cerrar detalle"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg></button>
     <div class="dialog-visual"><div class="dialog-glow"></div><img data-dialog-image alt=""></div>
     <div class="dialog-copy">
       <p class="eyebrow">THE ART OF TIME / PRIVATE SELECTION</p>
@@ -230,8 +250,8 @@
       <p class="dialog-description" data-dialog-description></p>
       <div class="dialog-price"><span>PRECIO Y DISPONIBILIDAD</span><strong>BAJO CONSULTA</strong></div>
       <div class="dialog-actions">
-        <button class="button button-light" type="button" data-dialog-add>Añadir a bolsa <span>＋</span></button>
-        <button class="dialog-favorite" type="button" data-dialog-favorite aria-pressed="false" aria-label="Añadir a favoritos">♡</button>
+        <button class="button button-light" type="button" data-dialog-add>Añadir a bolsa <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+        <button class="dialog-favorite" type="button" data-dialog-favorite aria-pressed="false" aria-label="Añadir a favoritos"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
       </div>
       <p class="dialog-disclaimer">La referencia, las características, la documentación y la disponibilidad deben confirmarse antes de cualquier compra.</p>
     </div>
@@ -240,7 +260,7 @@
   <dialog class="commerce-dialog" id="commerce-dialog" aria-labelledby="commerce-title">
     <div class="commerce-head">
       <div><p class="eyebrow">YOUR PRIVATE SELECTION</p><h2 id="commerce-title">Tu bolsa.</h2></div>
-      <button class="commerce-close" type="button" data-commerce-close aria-label="Cerrar bolsa">×</button>
+      <button class="commerce-close" type="button" data-commerce-close aria-label="Cerrar panel"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg></button>
     </div>
     <div class="commerce-tabs" role="tablist" aria-label="Bolsa y favoritos">
       <button class="commerce-tab is-active" type="button" role="tab" aria-selected="true" data-commerce-tab="cart">Bolsa <span data-cart-count>0</span></button>

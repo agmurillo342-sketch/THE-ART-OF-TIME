@@ -1,10 +1,11 @@
 # THE ART OF TIME
 
-Rediseño editorial de una experiencia de relojería, desarrollado desde cero con HTML, CSS y JavaScript vanilla.
+Experiencia editorial de alta relojería desarrollada con HTML semántico, CSS y JavaScript vanilla. El rediseño conserva las secciones, anclas, datos e interacciones del catálogo.
 
 ## Dirección de diseño
 
-- Identidad oscura y editorial con acentos de metal cálido, contraste tipográfico y composiciones amplias.
+- Sistema de diseño carbón y oro champán, tokens CSS, Cormorant Garamond para titulares y Manrope para interfaz/cuerpo.
+- Textura de grano sutil, iconografía SVG unificada y movimiento de baja complejidad que respeta `prefers-reduced-motion`.
 - Hero inmersivo con ilustración vectorial transparente del reloj protagonista, luz ambiental y paleta que cambia al seleccionar distintas piezas.
 - Catálogo de 16 referencias con filtros por categoría, búsqueda, detalle de producto, favoritos y bolsa de cotización.
 - Recorrido narrativo de cuatro etapas fijado mediante un panel sticky durante todo el tramo de scroll de la sección.
@@ -35,4 +36,4 @@ La bolsa es una lista local para preparar una solicitud de información. No exis
 - CSS moderno
 - JavaScript vanilla
 - SVG generado en cliente para ilustraciones conceptuales
-- Google Fonts (Italiana, DM Sans y Manrope)
+- Google Fonts (Cormorant Garamond y Manrope)
