@@ -22,6 +22,7 @@
 
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="noise" aria-hidden="true"></div>
   <div class="ambient-cursor" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -44,7 +45,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="home" data-theme="champagne">
       <div class="hero-image" role="img" aria-label="Reloj de lujo fotografiado en una atmósfera oscura"></div>
       <div class="hero-vignette"></div>
@@ -152,6 +153,7 @@
               <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-01.mp4" type="video/mp4">
             </video>
             <span class="watch-film-index">THE ART OF TIME — FILM 01</span>
+            <button class="film-toggle" type="button" data-film-toggle aria-label="Pausar vídeo" hidden>PAUSAR</button>
           </div>
           <figcaption><span>01 / OFICIO</span><strong>La precisión de los detalles.</strong></figcaption>
         </figure>
@@ -161,6 +163,7 @@
               <source src="https://c1qvnfktrzktvyvj.public.blob.vercel-storage.com/watch-feature-02.mp4" type="video/mp4">
             </video>
             <span class="watch-film-index">THE ART OF TIME — FILM 02</span>
+            <button class="film-toggle" type="button" data-film-toggle aria-label="Pausar vídeo" hidden>PAUSAR</button>
           </div>
           <figcaption><span>02 / PRESENCIA</span><strong>Una pieza en movimiento.</strong></figcaption>
         </figure>
