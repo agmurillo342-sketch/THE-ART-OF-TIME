@@ -111,4 +111,4 @@ body{overflow-x:clip}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
-body.menu-open{overflow:hidden;touch-action:none}
+body.menu-open{overflow:hidden}
