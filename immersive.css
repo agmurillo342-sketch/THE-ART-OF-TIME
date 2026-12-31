@@ -654,3 +654,21 @@ body{
 @media(prefers-reduced-motion:reduce){
   .hero,.hero-light,.hero-product-glow,.hero-watch,.stage-label,.hero-copy .circle-link{transition:none!important}
 }
+
+/* Keep the phase-one full-screen mobile navigation above legacy menu styles. */
+@media(max-width:900px){
+  .nav{
+    top:0!important;inset:0!important;z-index:110!important;
+    align-items:flex-start!important;justify-content:center!important;
+    padding:100px clamp(28px,9vw,76px) 48px!important;
+    border:0!important;border-radius:0!important;
+    background:#07100d!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  .nav a{
+    padding:0!important;
+    font-size:clamp(28px,6vw,46px)!important;
+    line-height:1.08!important;
+  }
+}
